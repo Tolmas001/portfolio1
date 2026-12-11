@@ -1,193 +1,193 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Info, Mail, MapPin, Phone, Send } from 'lucide-react';
+import SectionHeader from './ui/SectionHeader';
+import Marquee from './ui/Marquee';
+import { TelegramIcon } from './ui/BrandIcons';
+import { CONTACT } from '../data/profile';
+import { fadeUp, stagger, viewportOnce } from '../lib/motion';
 import './Contact.css';
+
+interface Service {
+  id: string;
+  title: string;
+}
+
+const EMPTY = { name: '', contact: '', service: '', message: '' };
 
 const Contact: React.FC = () => {
   const { t } = useTranslation();
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<string | null>(null);
+  const services = t('services.items', { returnObjects: true }) as Service[];
+  const [form, setForm] = useState(EMPTY);
+  const [opened, setOpened] = useState(false);
 
+  const update = (field: keyof typeof EMPTY) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) => setForm((f) => ({ ...f, [field]: e.target.value }));
+
+  // Backend yo'q: forma email ilovasini tayyor xat bilan ochadi (yolg'on "yuborildi" ko'rsatilmaydi)
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus('loading');
-
-    const subject = encodeURIComponent(`Portfolio Contact: ${formData.name || 'Visitor'}`);
-    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-    window.location.href = `mailto:urinovtolmas20@gmail.com?subject=${subject}&body=${body}`;
-    setStatus('success');
-    setFormData({ name: '', email: '', message: '' });
+    const subject = `${t('contact.form.mail_subject')}: ${form.service || '—'}`;
+    const body = [
+      `${t('contact.form.name')}: ${form.name}`,
+      `${t('contact.form.contact')}: ${form.contact}`,
+      `${t('contact.form.service')}: ${form.service || '—'}`,
+      '',
+      form.message,
+    ].join('\n');
+    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
   };
 
-  const containerVariant: Variants = {
-    hidden: { opacity: 0 },
-    visible: { 
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.1 }
-    }
-  };
-
-  const itemVariant: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-  };
-
-  const formVariant: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
+  const info = [
+    { icon: <Phone size={18} />, label: t('contact.phone_label'), value: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
+    { icon: <Mail size={18} />, label: t('contact.email_label'), value: CONTACT.email, href: `mailto:${CONTACT.email}` },
+    { icon: <MapPin size={18} />, label: t('contact.location_label'), value: t('contact.location') },
+  ];
 
   return (
-    <section id="contact" className="section contact">
-      <div className="container">
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5 }}
-        >
-          {t('contact.title')}
-        </motion.h2>
-        
-        <motion.div 
-          className="contact-container glass"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <motion.div 
-            className="contact-info"
-            variants={containerVariant}
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
+      <div className="contact-glow" aria-hidden="true" />
+      <div className="contact-marquee" aria-hidden="true">
+        <Marquee items={[t('contact.title'), t('nav.cta'), t('contact.title'), 'Telegram · Email']} duration={40} separator="✦" />
+      </div>
+      <div className="container contact-grid">
+        <div className="contact-intro">
+          <SectionHeader
+            id="contact-title"
+            index="07"
+            eyebrow={t('contact.eyebrow')}
+            title={t('contact.title')}
+            subtitle={t('contact.desc')}
+          />
+
+          <motion.div
+            className="contact-actions"
+            variants={stagger(0.08)}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={viewportOnce}
           >
-            <motion.h3 variants={itemVariant}>{t('contact.subtitle')}</motion.h3>
-            <motion.p className="text-secondary mb-4" variants={itemVariant}>
-              {t('contact.desc')}
-            </motion.p>
-            
-            <div className="info-items">
-              <motion.div className="info-item" variants={itemVariant}>
-                <motion.div 
-                  className="info-icon"
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <Mail size={20} />
-                </motion.div>
-                <div>
-                  <h4>Email</h4>
-                  <a href="mailto:urinovtolmas20@gmail.com" className="text-muted">urinovtolmas20@gmail.com</a>
-                </div>
-              </motion.div>
-              
-              <motion.div className="info-item" variants={itemVariant}>
-                <motion.div 
-                  className="info-icon"
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <Phone size={20} />
-                </motion.div>
-                <div>
-                  <h4>Telefon</h4>
-                  <a href="tel:+998889377997" className="text-muted">+998 88 937 79 97</a>
-                </div>
-              </motion.div>
-              
-              <motion.div className="info-item" variants={itemVariant}>
-                <motion.div 
-                  className="info-icon"
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <MapPin size={20} />
-                </motion.div>
-                <div>
-                  <h4>{t('contact.address_title')}</h4>
-                  <span className="text-muted">{t('contact.address_val')}</span>
-                </div>
-              </motion.div>
-            </div>
+            <motion.a variants={fadeUp} href={CONTACT.telegram} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-shine">
+              <TelegramIcon size={18} />
+              {t('contact.telegram_btn')}
+            </motion.a>
+            <motion.a variants={fadeUp} href={`mailto:${CONTACT.email}`} className="btn btn-ghost">
+              <Mail size={18} aria-hidden="true" />
+              {t('contact.email_btn')}
+            </motion.a>
+            <motion.a variants={fadeUp} href={CONTACT.phoneHref} className="btn btn-ghost">
+              <Phone size={18} aria-hidden="true" />
+              {t('contact.call_btn')}
+            </motion.a>
           </motion.div>
-          
-          <motion.form 
-            className="contact-form" 
-            onSubmit={handleSubmit}
+
+          <motion.dl
+            className="contact-info"
+            variants={stagger(0.08)}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={formVariant}
+            viewport={viewportOnce}
           >
-            <motion.div 
-              className="form-group"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1, duration: 0.4 }}
-            >
-              <label htmlFor="name">{t('contact.form.name')}</label>
-              <input 
-                type="text" 
-                id="name" 
-                value={formData.name}
-                onChange={e => setFormData({...formData, name: e.target.value})}
-                required 
+            {info.map((row) => (
+              <motion.div key={row.label} className="contact-info-row" variants={fadeUp}>
+                <dt>
+                  <span className="icon-tile icon-bob" aria-hidden="true">{row.icon}</span>
+                  {row.label}
+                </dt>
+                <dd>
+                  {row.href ? (
+                    <a href={row.href} className="contact-link">
+                      {row.value}
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    row.value
+                  )}
+                </dd>
+              </motion.div>
+            ))}
+          </motion.dl>
+        </div>
+
+        <motion.form
+          className="card glow-border contact-form"
+          onSubmit={handleSubmit}
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+          aria-labelledby="contact-form-title"
+        >
+          <h3 id="contact-form-title" className="contact-form-title">{t('contact.form.title')}</h3>
+
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="cf-name">{t('contact.form.name')}</label>
+              <input
+                id="cf-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required
+                value={form.name}
+                onChange={update('name')}
                 placeholder={t('contact.form.placeholder_name')}
               />
-            </motion.div>
-            
-            <motion.div 
-              className="form-group"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.4 }}
-            >
-              <label htmlFor="email">{t('contact.form.email')}</label>
-              <input 
-                type="email" 
-                id="email" 
-                value={formData.email}
-                onChange={e => setFormData({...formData, email: e.target.value})}
-                required 
-                placeholder={t('contact.form.placeholder_email')}
+            </div>
+            <div className="field">
+              <label htmlFor="cf-contact">{t('contact.form.contact')}</label>
+              <input
+                id="cf-contact"
+                name="contact"
+                type="text"
+                autoComplete="email"
+                required
+                value={form.contact}
+                onChange={update('contact')}
+                placeholder={t('contact.form.placeholder_contact')}
               />
-            </motion.div>
-            
-            <motion.div 
-              className="form-group"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.4 }}
-            >
-              <label htmlFor="message">{t('contact.form.message')}</label>
-              <textarea 
-                id="message" 
-                rows={4}
-                value={formData.message}
-                onChange={e => setFormData({...formData, message: e.target.value})}
-                required 
-                placeholder={t('contact.form.placeholder_message')}
-              ></textarea>
-            </motion.div>
-            
-            <motion.button 
-              type="submit" 
-              className="btn btn-primary submit-btn" 
-              disabled={status === 'loading'}
-              whileHover={{ scale: 1.02, boxShadow: "0 8px 25px var(--accent-glow)" }}
-              whileTap={{ scale: 0.98 }}
-            >
-              {t('contact.form.submit')} <Send size={18} />
-            </motion.button>
-          </motion.form>
-        </motion.div>
+            </div>
+          </div>
+
+          <div className="field">
+            <label htmlFor="cf-service">{t('contact.form.service')}</label>
+            <div className="select-wrap">
+              <select id="cf-service" name="service" value={form.service} onChange={update('service')}>
+                <option value="">{t('contact.form.service_placeholder')}</option>
+                {services.map((s) => (
+                  <option key={s.id} value={s.title}>{s.title}</option>
+                ))}
+                <option value={t('contact.form.service_other')}>{t('contact.form.service_other')}</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="field">
+            <label htmlFor="cf-message">{t('contact.form.message')}</label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows={5}
+              required
+              value={form.message}
+              onChange={update('message')}
+              placeholder={t('contact.form.placeholder_message')}
+            />
+          </div>
+
+          <button type="submit" className="btn btn-primary contact-submit">
+            {t('contact.form.submit')}
+            <Send size={16} className="btn-arrow" aria-hidden="true" />
+          </button>
+
+          <p className={`contact-note${opened ? ' is-opened' : ''}`} role="status">
+            <Info size={16} aria-hidden="true" />
+            {opened ? t('contact.form.opened') : t('contact.form.note')}
+          </p>
+        </motion.form>
       </div>
     </section>
   );

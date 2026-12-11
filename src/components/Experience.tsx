@@ -1,84 +1,86 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { Briefcase, Calendar, MapPin } from 'lucide-react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import SectionHeader from './ui/SectionHeader';
+import { EASE, viewportOnce } from '../lib/motion';
 import './Experience.css';
+
+interface Job {
+  company: string;
+  role: string;
+  start: string;
+  end: string;
+  startISO: string;
+  endISO: string;
+  tasks: string[];
+}
 
 const Experience: React.FC = () => {
   const { t } = useTranslation();
-
-  const experiences = [
-    {
-      title: 'Junior Fullstack Developer',
-      company: 'Tech Company',
-      period: '0 - Present',
-      location: 'Tashkent',
-      description: 'Learning fullstack development with React.js, Next.js, Node.js, Express.js, PostgreSQL. Studying REST APIs, GraphQL, and real-time features with Socket.io. Exploring Docker, Nginx, and PM2 for deployment.'
-    },
-    {
-      title: 'Junior Developer',
-      company: 'Digital Agency',
-      period: '0 - 0',
-      location: 'Tashkent',
-      description: 'Developing fullstack web applications with React, TypeScript, Node.js, MongoDB. Learning RESTful APIs, OpenAI API integration, and database management with Prisma ORM.'
-    },
-    {
-      title: 'Backend Developer Trainee',
-      company: 'Startup Inc',
-      period: '0 - 0',
-      location: 'Remote',
-      description: 'Starting career in backend development with Node.js, Express.js, PostgreSQL. Learning JWT authentication, OAuth 2.0, and deployment to Vercel and Render.'
-    }
-  ];
+  const jobs = t('experience.jobs', { returnObjects: true }) as Job[];
+  // Timeline chizig'i scroll bilan birga chiziladi
+  const listRef = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 75%', 'end 55%'] });
+  const lineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 25 });
 
   return (
-    <section id="experience" className="section experience">
+    <section id="experience" className="section experience" aria-labelledby="experience-title">
       <div className="container">
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5 }}
-        >
-          {t('experience.title')}
-        </motion.h2>
-        
-        <div className="timeline">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
+        <SectionHeader
+          id="experience-title"
+          index="04"
+          eyebrow={t('experience.eyebrow')}
+          title={t('experience.title')}
+          subtitle={t('experience.subtitle')}
+        />
+
+        <ol className="timeline" ref={listRef}>
+          <span className="timeline-track" aria-hidden="true" />
+          <motion.span className="timeline-line" aria-hidden="true" style={{ scaleY: lineScale }}>
+            <span className="timeline-line-head" />
+          </motion.span>
+          {jobs.map((job, i) => (
+            <motion.li
+              key={job.company}
               className="timeline-item"
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
+              initial={{ opacity: 0, x: 80, rotate: 2, filter: 'blur(8px)' }}
+              whileInView={{ opacity: 1, x: 0, rotate: 0, filter: 'blur(0px)' }}
+              viewport={viewportOnce}
+              transition={{ duration: 1, ease: EASE, delay: i * 0.1 }}
             >
-              <div className="timeline-content glass">
-                <div className="timeline-icon">
-                  <Briefcase size={24} />
-                </div>
-                <div className="timeline-header">
-                  <h3 className="timeline-title">{exp.title}</h3>
-                  <div className="timeline-meta">
-                    <span className="timeline-company">{exp.company}</span>
-                    <div className="timeline-details">
-                      <span className="timeline-detail">
-                        <Calendar size={16} />
-                        {exp.period}
-                      </span>
-                      <span className="timeline-detail">
-                        <MapPin size={16} />
-                        {exp.location}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <p className="timeline-description">{exp.description}</p>
+              <div className="timeline-date">
+                <span className="timeline-dot" aria-hidden="true" />
+                <p>
+                  <time dateTime={job.startISO}>{job.start}</time>
+                  <span aria-hidden="true"> — </span>
+                  <span className="sr-only"> – </span>
+                  <time dateTime={job.endISO}>{job.end}</time>
+                </p>
               </div>
-            </motion.div>
+
+              <article className="card card-interactive glow-border timeline-card" style={{ animationDelay: `${i * -3}s` }}>
+                <header className="timeline-card-head">
+                  <h3>{job.company}</h3>
+                  <p className="timeline-role">{job.role}</p>
+                </header>
+                <p className="timeline-label">{t('experience.tasks_label')}</p>
+                <ul className="timeline-tasks">
+                  {job.tasks.map((task, k) => (
+                    <motion.li
+                      key={task}
+                      initial={{ opacity: 0, x: -16 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.6, ease: EASE, delay: 0.3 + k * 0.07 }}
+                    >
+                      {task}
+                    </motion.li>
+                  ))}
+                </ul>
+              </article>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

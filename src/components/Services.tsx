@@ -1,57 +1,111 @@
-import React from 'react';
+import React, { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { Layout, Smartphone, Database, Palette, Code, Zap } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Bot, Code2, Megaphone, Plus, Search, Share2, Target } from 'lucide-react';
+import SectionHeader from './ui/SectionHeader';
+import { EASE, popIn, stagger, viewportOnce } from '../lib/motion';
 import './Services.css';
+
+interface Service {
+  id: string;
+  title: string;
+  desc: string;
+  points: string[];
+}
+
+const ICONS: Record<string, React.ReactNode> = {
+  meta: <Target size={22} />,
+  google: <Search size={22} />,
+  yandex: <Megaphone size={22} />,
+  smm: <Share2 size={22} />,
+  fullstack: <Code2 size={22} />,
+  ai: <Bot size={22} />,
+};
+
+const ServiceCard: React.FC<{ service: Service; index: number }> = ({ service, index }) => {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+
+  return (
+    <motion.li
+      className={`card card-interactive glow-border service${open ? ' is-open' : ''}`}
+      variants={popIn}
+      style={{ animationDelay: `${index * -1}s` } as React.CSSProperties}
+    >
+      <div className="service-top">
+        <span className="icon-tile service-icon" aria-hidden="true">
+          <span className="service-icon-inner" style={{ animationDelay: `${index * -0.6}s` }}>
+            {ICONS[service.id]}
+          </span>
+        </span>
+        <span className="service-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <span className="service-big-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      </div>
+      <h3 className="service-title">{service.title}</h3>
+      <p className="service-desc">{service.desc}</p>
+
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={panelId}
+            className="service-panel"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            <ul className="service-points">
+              {service.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <button
+        type="button"
+        className="service-toggle"
+        aria-expanded={open}
+        aria-controls={panelId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span>{open ? t('services.less') : t('services.more')}</span>
+        <span className="service-toggle-icon" aria-hidden="true">
+          <Plus size={16} />
+        </span>
+        <span className="sr-only"> — {service.title}</span>
+      </button>
+    </motion.li>
+  );
+};
 
 const Services: React.FC = () => {
   const { t } = useTranslation();
-
-  const services = [
-    { icon: <Layout size={32} />, title: 'Fullstack Web Development', desc: 'React.js, Next.js, Node.js, Express.js' },
-    { icon: <Database size={32} />, title: 'Backend API Development', desc: 'REST API, GraphQL, NestJS, Fastify' },
-    { icon: <Code size={32} />, title: 'Database Design', desc: 'PostgreSQL, MongoDB, Prisma ORM, Redis' },
-    { icon: <Palette size={32} />, title: 'UI/UX Development', desc: 'Tailwind CSS, Bootstrap, Responsive Design' },
-    { icon: <Zap size={32} />, title: 'DevOps & Deployment', desc: 'Docker, Nginx, PM2, Vercel, Render' },
-    { icon: <Smartphone size={32} />, title: 'AI Integration', desc: 'OpenAI API, Gemini API, Socket.io' }
-  ];
+  const services = t('services.items', { returnObjects: true }) as Service[];
 
   return (
-    <section id="services" className="section services">
+    <section id="services" className="section services" aria-labelledby="services-title">
       <div className="container">
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5 }}
+        <SectionHeader
+          id="services-title"
+          index="02"
+          eyebrow={t('services.eyebrow')}
+          title={t('services.title')}
+          subtitle={t('services.subtitle')}
+        />
+        <motion.ul
+          className="services-grid"
+          variants={stagger(0.12)}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
         >
-          {t('services.title')}
-        </motion.h2>
-        
-        <div className="services-grid">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              className="service-card glass"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              whileHover={{ y: -10, scale: 1.02 }}
-            >
-              <motion.div 
-                className="service-icon"
-                whileHover={{ rotate: 360, scale: 1.1 }}
-                transition={{ duration: 0.6 }}
-              >
-                {service.icon}
-              </motion.div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-desc">{service.desc}</p>
-            </motion.div>
+          {services.map((service, i) => (
+            <ServiceCard key={service.id} service={service} index={i} />
           ))}
-        </div>
+        </motion.ul>
       </div>
     </section>
   );

@@ -1,211 +1,159 @@
-import React, { useState, useEffect } from 'react';
-import { ExternalLink, Code, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, type Variants } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, FolderOpen } from 'lucide-react';
+import SectionHeader from './ui/SectionHeader';
+import { GithubIcon } from './ui/BrandIcons';
+import { PROJECT_CATEGORIES, PROJECTS, type Project, type ProjectCategory } from '../data/profile';
+import { EASE } from '../lib/motion';
 import './Projects.css';
+
+type Filter = 'all' | ProjectCategory;
+
+/** Haqiqiy rasm bo'lmaganda: loyiha nomidan generativ muqova (soxta skrinshot emas) */
+const ProjectCover: React.FC<{ project: Project; title: string }> = ({ project, title }) => {
+  if (project.image) {
+    return (
+      <img src={project.image} alt={title} loading="lazy" decoding="async" className="project-cover-img" />
+    );
+  }
+  const host = project.live ? new URL(project.live).host : '';
+  return (
+    <div className="project-cover-art" aria-hidden="true">
+      <div className="project-browser">
+        <span className="project-browser-dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="project-browser-url">{host}</span>
+      </div>
+      <span className="project-scan" />
+      <span className="project-orb" />
+      <span className="project-monogram">{title.charAt(0)}</span>
+      <span className="project-cover-tech">{project.tech.slice(0, 3).join(' · ')}</span>
+    </div>
+  );
+};
 
 const Projects: React.FC = () => {
   const { t } = useTranslation();
-  const [selectedProject, setSelectedProject] = useState<number | null>(null);
+  const [filter, setFilter] = useState<Filter>('all');
 
-  const projects = [
-    {
-      title: 'E-Commerce Fullstack Platform',
-      description: 'Complete e-commerce platform with React.js, Next.js frontend and Node.js, Express.js backend. Features include PostgreSQL database, Prisma ORM, JWT authentication, Stripe payment integration, and real-time order tracking with Socket.io.',
-      tech: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'Socket.io', 'JWT', 'Stripe'],
-      github: 'https://github.com/Tolmas001/shop_frontend',
-      live: 'https://shop-frontend-dun.vercel.app/'
-    },
-    {
-      title: 'AI-Powered SaaS Application',
-      description: 'SaaS platform with OpenAI API integration for content generation. Built with Next.js, NestJS backend, MongoDB database, and Redis caching. Features include OAuth 2.0 authentication, real-time collaboration, and AI-powered features.',
-      tech: ['Next.js', 'NestJS', 'TypeScript', 'MongoDB', 'Redis', 'OpenAI API', 'OAuth 2.0', 'Socket.io', 'Docker'],
-      github: 'https://github.com/Tolmas001/msw-mocks',
-      live: 'https://msw-mocks-w8e9.vercel.app/'
-    },
-    {
-      title: 'Real-time Chat Application',
-      description: 'Fullstack chat application with React frontend, Fastify backend, and MongoDB. Features include real-time messaging with Socket.io, GraphQL API, JWT authentication, file uploads, and responsive design with Tailwind CSS.',
-      tech: ['React', 'TypeScript', 'Fastify', 'GraphQL', 'MongoDB', 'Socket.io', 'JWT', 'Tailwind CSS', 'Docker'],
-      github: 'https://github.com/Tolmas001/socket-io-chat',
-      live: 'https://frontend1-one-plum.vercel.app/'
-    }
-  ];
+  const visible = useMemo(
+    () => (filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(filter))),
+    [filter],
+  );
 
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setSelectedProject(null);
-    };
-    if (selectedProject !== null) {
-      document.addEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'hidden';
-    }
-    return () => {
-      document.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'unset';
-    };
-  }, [selectedProject]);
-
-  const openProject = (index: number) => setSelectedProject(index);
-  const closeProject = () => setSelectedProject(null);
-
-  const containerVariant: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
-
-  const cardVariant: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { 
-        type: "spring", 
-        stiffness: 80, 
-        damping: 15 
-      } 
-    }
-  };
+  const filters: Filter[] = ['all', ...PROJECT_CATEGORIES];
 
   return (
-    <section id="projects" className="section projects">
+    <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="container">
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5 }}
-        >
-          {t('projects.title')}
-        </motion.h2>
-        
-        <motion.div 
-          className={`projects-content ${selectedProject !== null ? 'blurred' : ''}`}
-          variants={containerVariant}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-        >
-          {projects.map((project, index) => (
-            <motion.div 
-              key={index} 
-              className="project-card glass"
-              variants={cardVariant}
-              onClick={() => openProject(index)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => { if (e.key === 'Enter') openProject(index); }}
-            >
-              <motion.div 
-                className="project-image-placeholder"
-                whileHover={{ backgroundColor: "rgba(56, 189, 248, 0.2)" }}
-              >
-                <span className="text-muted">Loyiha Rasmi</span>
-              </motion.div>
-              <div className="project-content">
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-description text-secondary">
-                  {project.description}
-                </p>
-                <div className="project-tech">
-                  {project.tech.map(tech => (
-                    <span key={tech} className="tech-tag">{tech}</span>
-                  ))}
-                </div>
-                <div className="project-links">
-                  <motion.a 
-                    href={project.github} 
-                    className="btn-icon" 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    aria-label="GitHub"
-                    onClick={(e) => e.stopPropagation()}
-                    whileHover={{ scale: 1.1, backgroundColor: "var(--accent-primary)", color: "#fff" }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <Code size={20} />
-                  </motion.a>
-                  <motion.a 
-                    href={project.live} 
-                    className="btn-icon" 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    aria-label="Live Demo"
-                    onClick={(e) => e.stopPropagation()}
-                    whileHover={{ scale: 1.1, backgroundColor: "var(--accent-primary)", color: "#fff" }}
-                    whileTap={{ scale: 0.9 }}
-                  >
-                    <ExternalLink size={20} />
-                  </motion.a>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
+        <SectionHeader
+          id="projects-title"
+          index="05"
+          eyebrow={t('projects.eyebrow')}
+          title={t('projects.title')}
+          subtitle={t('projects.subtitle')}
+        />
 
-        {selectedProject !== null && (
-          <motion.div 
-            className="modal-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={closeProject}
-          >
-            <motion.div 
-              className="modal-content glass"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 200, damping: 20 }}
-              onClick={(e) => e.stopPropagation()}
+        <div className="project-filters" role="group" aria-label={t('projects.filter_label')}>
+          {filters.map((f) => (
+            <button
+              key={f}
+              type="button"
+              className={`project-filter${filter === f ? ' is-active' : ''}`}
+              aria-pressed={filter === f}
+              onClick={() => setFilter(f)}
             >
-              <button className="modal-close" onClick={closeProject} aria-label="Close">
-                <X size={24} />
-              </button>
-              <div className="modal-header">
-                <h2>{projects[selectedProject].title}</h2>
-                <div className="project-tech">
-                  {projects[selectedProject].tech.map(tech => (
-                    <span key={tech} className="tech-tag">{tech}</span>
-                  ))}
-                </div>
+              {filter === f && (
+                <motion.span layoutId="project-filter-pill" className="project-filter-pill" transition={{ duration: 0.4, ease: EASE }} />
+              )}
+              <span className="project-filter-text">{t(`projects.filters.${f}`)}</span>
+            </button>
+          ))}
+        </div>
+
+        <div aria-live="polite">
+          {visible.length === 0 ? (
+            <motion.div
+              key={`empty-${filter}`}
+              className="card projects-empty"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: EASE }}
+            >
+              <span className="icon-tile" aria-hidden="true">
+                <FolderOpen size={20} />
+              </span>
+              <div>
+                <p className="projects-empty-title">{t('projects.empty_title')}</p>
+                <p className="projects-empty-text">{t('projects.empty_text')}</p>
               </div>
-              <div className="modal-body">
-                <div className="project-image-placeholder modal-image">
-                  <span className="text-muted">Loyiha Rasmi</span>
-                </div>
-                <p className="modal-description">{projects[selectedProject].description}</p>
-              </div>
-              <div className="modal-footer">
-                <motion.a 
-                  href={projects[selectedProject].github} 
-                  className="btn btn-outline"
-                  target="_blank" 
-                  rel="noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Code size={18} /> GitHub
-                </motion.a>
-                <motion.a 
-                  href={projects[selectedProject].live} 
-                  className="btn btn-primary"
-                  target="_blank" 
-                  rel="noreferrer"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <ExternalLink size={18} /> Live Demo
-                </motion.a>
-              </div>
+              <a href="#contact" className="btn btn-ghost btn-sm">
+                {t('nav.contact')}
+              </a>
             </motion.div>
-          </motion.div>
-        )}
+          ) : (
+            <motion.ul layout className={`projects-grid${visible.length % 2 === 1 ? ' has-featured' : ''}`}>
+              <AnimatePresence mode="popLayout" initial={false}>
+                {visible.map((project) => {
+                  const title = t(`projects.items.${project.id}.title`);
+                  return (
+                    <motion.li
+                      key={project.id}
+                      layout
+                      className="card glow-border project"
+                      initial={{ opacity: 0, y: 80, rotateX: -18, scale: 0.94 }}
+                      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.9, filter: 'blur(6px)' }}
+                      viewport={{ once: true, amount: 0.15 }}
+                      transition={{ duration: 1, ease: EASE }}
+                      style={{ animationDelay: `${PROJECTS.indexOf(project) * -2}s` }}
+                    >
+                      <article className="project-inner">
+                        <div className="project-cover">
+                          <ProjectCover project={project} title={title} />
+                          {project.demo && <span className="project-demo">{t('projects.demo_badge')}</span>}
+                        </div>
+                        <div className="project-body">
+                          <p className="project-categories">
+                            <span className="sr-only">{t('projects.categories_label')}: </span>
+                            {project.categories.map((c) => t(`projects.filters.${c}`)).join(' / ')}
+                          </p>
+                          <h3 className="project-title">{title}</h3>
+                          <p className="project-desc">{t(`projects.items.${project.id}.desc`)}</p>
+                          <ul className="project-tech">
+                            {project.tech.map((tech) => (
+                              <li key={tech} className="chip">{tech}</li>
+                            ))}
+                          </ul>
+                          <div className="project-actions">
+                            {project.live && (
+                              <a href={project.live} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm">
+                                {t('projects.view')}
+                                <ArrowUpRight size={16} className="btn-arrow" aria-hidden="true" />
+                                <span className="sr-only"> — {title}</span>
+                              </a>
+                            )}
+                            {project.github && (
+                              <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm">
+                                <GithubIcon size={16} />
+                                {t('projects.code')}
+                                <span className="sr-only"> — {title} (GitHub)</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </article>
+                    </motion.li>
+                  );
+                })}
+              </AnimatePresence>
+            </motion.ul>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -1,146 +1,191 @@
-import React, { useState, useEffect } from 'react';
-import { ArrowRight, Download } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, type Variants } from 'framer-motion';
-import ParticlesBackground from './ParticlesBackground';
+import { AnimatePresence, motion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { ArrowRight, ArrowDown } from 'lucide-react';
+import { EASE } from '../lib/motion';
 import './Hero.css';
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.3
-    }
-  }
+const ORBIT_BADGES = ['Google Ads', 'Meta Ads', 'React JS', 'Prompt Engineering', 'Yandex Ads', 'Node.js'];
+
+const container: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.9 } },
 };
 
-const itemVariants: Variants = {
-  hidden: { y: 30, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      type: "spring",
-      stiffness: 100,
-      damping: 15
-    }
-  }
+const item: Variants = {
+  hidden: { opacity: 0, y: 30, filter: 'blur(8px)' },
+  visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
 };
 
-const visualVariants: Variants = {
-  hidden: { scale: 0.8, opacity: 0 },
-  visible: {
-    scale: 1,
-    opacity: 1,
-    transition: {
-      type: "spring",
-      stiffness: 70,
-      damping: 20,
-      delay: 0.5
-    }
-  }
+/** Sarlavha qatorini harflarga bo'lib, 3D aylantirib chiqaradi */
+const CharLine: React.FC<{ text: string; lineIndex: number; accent?: boolean }> = ({ text, lineIndex, accent }) => (
+  <span className={`hero-title-line${accent ? ' hero-title-line--accent' : ''}`} aria-hidden="true">
+    {Array.from(text).map((ch, i) => (
+      <motion.span
+        key={i}
+        className={accent ? 'hero-char text-gradient' : 'hero-char'}
+        style={accent ? { animationDelay: `${-i * 0.18}s` } : undefined}
+        initial={{ opacity: 0, y: '80%', rotateX: -90 }}
+        animate={{ opacity: 1, y: '0%', rotateX: 0 }}
+        transition={{ duration: 0.8, ease: EASE, delay: 0.15 + lineIndex * 0.18 + i * 0.025 }}
+      >
+        {ch === ' ' ? ' ' : ch}
+      </motion.span>
+    ))}
+  </span>
+);
+
+/** Har 2.4 soniyada almashinuvchi so'z */
+const useCycle = (length: number, ms = 2400) => {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % length), ms);
+    return () => window.clearInterval(id);
+  }, [length, ms]);
+  return index;
 };
 
 const Hero: React.FC = () => {
   const { t } = useTranslation();
-  const [typedText, setTypedText] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [loopNum, setLoopNum] = useState(0);
-  const [typingSpeed, setTypingSpeed] = useState(100);
+  const heading = t('hero.heading', { returnObjects: true }) as string[];
+  const directions = t('hero.directions', { returnObjects: true }) as string[];
+  const roleIndex = useCycle(directions.length);
 
-  const roles = [t('hero.role'), 'React Developer', 'UI/UX Designer', 'Full Stack Developer','frontend Engineer', 'Software Engineer', 'Web Developer', 'JavaScript Enthusiast','backend Developer', 'Open Source Contributor', 'Tech Enthusiast', 'Problem Solver', 'Creative Thinker', 'Team Player', 'Continuous Learner','prompt Engineer', 'TypeScript Developer', 'Next.js Developer', 'Node.js Developer', 'GraphQL Developer', 'REST API Developer', 'Agile Practitioner', 'Scrum Master', 'Mentor', 'Community Builder', 'Tech Blogger', 'Conference Speaker', 'Workshop Facilitator'];
-
-  useEffect(() => {
-    const handleTyping = () => {
-      const i = loopNum % roles.length;
-      const fullText = roles[i];
-
-      setTypedText(isDeleting 
-        ? fullText.substring(0, typedText.length - 1)
-        : fullText.substring(0, typedText.length + 1)
-      );
-
-      setTypingSpeed(isDeleting ? 50 : 100);
-
-      if (!isDeleting && typedText === fullText) {
-        setIsDeleting(true);
-        setTypingSpeed(2000);
-      } else if (isDeleting && typedText === '') {
-        setIsDeleting(false);
-        setLoopNum(loopNum + 1);
-        setTypingSpeed(500);
-      }
-    };
-
-    const timer = setTimeout(handleTyping, typingSpeed);
-    return () => clearTimeout(timer);
-  }, [typedText, isDeleting, loopNum, typingSpeed, roles, t]);
+  // Scroll parallax: kontent va portret turli tezlikda siljiydi
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+  const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '25%']);
+  const visualY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  const visualRotate = useTransform(scrollYProgress, [0, 1], [0, -6]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   return (
-    <section id="hero" className="hero">
-      <ParticlesBackground />
-      <div className="container hero-container">
-        <motion.div 
-          className="hero-content"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.p className="hero-greeting" variants={itemVariants}>
-            {t('hero.greeting')}
+    <section ref={ref} id="home" className="hero" aria-labelledby="hero-title">
+      <div className="hero-bg" aria-hidden="true">
+        <div className="hero-grid" />
+        <div className="hero-beam hero-beam--1" />
+        <div className="hero-beam hero-beam--2" />
+        <div className="hero-glow" />
+      </div>
+
+      <div className="container hero-inner">
+        <motion.div className="hero-content" style={{ y: contentY, opacity: fade }}>
+          <motion.p
+            className="label-accent hero-label"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: EASE }}
+          >
+            <span className="status-dot" aria-hidden="true" />
+            {t('hero.label')}
           </motion.p>
-          <motion.h1 className="hero-title" variants={itemVariants}>
-            Tolmas Urinov <br />
-            <span className="highlight">{typedText}<span className="cursor">|</span></span>
-          </motion.h1>
-          <motion.p className="hero-description" variants={itemVariants}>
-            {t('hero.description')}
-          </motion.p>
-          
-          <motion.div className="hero-cta" variants={itemVariants}>
-            <motion.a 
-              href="#projects" 
-              className="btn btn-primary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {t('hero.view_projects')} <ArrowRight size={18} />
-            </motion.a>
-            <motion.a 
-              href="/resume.pdf" 
-              className="btn btn-outline" 
-              target="_blank"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {t('hero.download_cv')} <Download size={18} />
-            </motion.a>
+
+          <h1 id="hero-title" className="hero-title">
+            <span className="sr-only">{heading.join(' ')}</span>
+            {heading.map((line, i) => (
+              <CharLine key={line} text={line} lineIndex={i} accent={i === heading.length - 1} />
+            ))}
+          </h1>
+
+          <motion.div variants={container} initial="hidden" animate="visible">
+            <motion.p className="hero-lead" variants={item}>
+              {t('hero.lead')}
+            </motion.p>
+            <motion.p className="hero-description" variants={item}>
+              {t('hero.description')}
+            </motion.p>
+
+            <motion.div className="hero-cta" variants={item}>
+              <a href="#projects" className="btn btn-primary btn-shine">
+                {t('hero.cta_projects')}
+                <ArrowRight size={18} className="btn-arrow" aria-hidden="true" />
+              </a>
+              <a href="#contact" className="btn btn-ghost">
+                {t('hero.cta_contact')}
+              </a>
+            </motion.div>
+
+            <motion.ul className="hero-directions" variants={item} aria-label={t('hero.directions_label')}>
+              {directions.map((d, i) => (
+                <li key={d} className={i === roleIndex ? 'is-active' : undefined}>
+                  {d}
+                </li>
+              ))}
+            </motion.ul>
           </motion.div>
         </motion.div>
-        
-        <motion.div 
-          className="hero-visual"
-          variants={visualVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <div className="hero-blob animate-float"></div>
-          <div className="hero-blob secondary delay-300"></div>
-          <motion.div 
-            className="hero-image-wrapper glass"
-            whileHover={{ y: -10, boxShadow: "0 25px 50px rgba(0,0,0,0.3)" }}
-            transition={{ type: "spring", stiffness: 300 }}
+
+        <motion.div className="hero-visual" style={{ y: visualY, rotate: visualRotate }}>
+          <motion.div
+            className="hero-visual-inner"
+            initial={{ opacity: 0, scale: 0.7, rotate: -12 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            transition={{ duration: 1.4, ease: EASE, delay: 0.3 }}
           >
-            <img 
-              src="/IMGM8093 (2).JPG" 
-              alt="Tolmas Urinov" 
-              className="hero-image"
-            />
+            <div className="hero-ring hero-ring--1" aria-hidden="true" />
+            <div className="hero-ring hero-ring--2" aria-hidden="true" />
+
+            <figure className="hero-portrait">
+              <motion.img
+                src="/images/portrait.jpg"
+                alt={t('hero.portrait_alt')}
+                width={800}
+                height={1000}
+                fetchPriority="high"
+                decoding="async"
+                initial={{ scale: 1.35 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 2, ease: EASE, delay: 0.3 }}
+              />
+              <span className="hero-portrait-scan" aria-hidden="true" />
+              <figcaption className="hero-caption">
+                <span className="hero-caption-name">{t('hero.name')}</span>
+                <span className="hero-caption-role">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={roleIndex}
+                      initial={{ y: '100%', opacity: 0 }}
+                      animate={{ y: '0%', opacity: 1 }}
+                      exit={{ y: '-100%', opacity: 0 }}
+                      transition={{ duration: 0.5, ease: EASE }}
+                    >
+                      {directions[roleIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
+              </figcaption>
+            </figure>
+
+            {/* Portret atrofida aylanuvchi orbita */}
+            <div className="hero-orbit" aria-hidden="true">
+              {ORBIT_BADGES.map((label, i) => (
+                <span
+                  key={label}
+                  className="hero-orbit-item"
+                  style={{ '--angle': `${(360 / ORBIT_BADGES.length) * i}deg` } as React.CSSProperties}
+                >
+                  <span className="hero-badge">
+                    <span className="hero-badge-dot" />
+                    {label}
+                  </span>
+                </span>
+              ))}
+            </div>
           </motion.div>
         </motion.div>
       </div>
+
+      <motion.a
+        href="#about"
+        className="hero-scroll"
+        aria-label={t('hero.scroll')}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2 }}
+      >
+        <span className="hero-scroll-wheel" aria-hidden="true" />
+        <ArrowDown size={14} aria-hidden="true" />
+      </motion.a>
     </section>
   );
 };

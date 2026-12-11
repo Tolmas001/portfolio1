@@ -1,77 +1,335 @@
 {
-  "navbar": {
+  "meta": {
+    "skip": "Skip to main content"
+  },
+  "nav": {
+    "home": "Home",
     "about": "About",
     "services": "Services",
-    "techstack": "Tech Stack",
+    "experience": "Experience",
     "projects": "Projects",
-    "contact": "Contact"
+    "certificates": "Certificates",
+    "contact": "Contact",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "switch_lang": "Switch language (O‘zbekcha)",
+    "cta": "Contact",
+    "primary": "Main navigation"
   },
   "hero": {
-    "greeting": "Hello, I am",
-    "role": "Junior Fullstack Developer",
-    "description": "I am passionate about creating fast, modern, and beautiful fullstack applications. I have knowledge in React.js, Next.js, Node.js, Express.js, PostgreSQL, MongoDB and other technologies, and I'm continuously learning.",
-    "view_projects": "View Projects",
-    "download_cv": "Download CV",
-    "image_placeholder": "Image Placeholder"
+    "label": "Available for projects",
+    "heading": [
+      "Digital Marketing.",
+      "Technology.",
+      "Creative Solutions."
+    ],
+    "lead": "I build digital strategies and modern technology solutions for businesses.",
+    "description": "I help businesses grow digitally with Google Ads, Meta Ads, Yandex Ads, Fullstack Development and AI technologies.",
+    "cta_projects": "View my projects",
+    "cta_contact": "Contact me",
+    "directions": [
+      "Digital Marketing",
+      "Fullstack Development",
+      "Prompt Engineering"
+    ],
+    "directions_label": "Focus areas",
+    "portrait_alt": "Tolmas Urinov — portrait",
+    "name": "Tolmas Urinov",
+    "caption": "Digital Marketing · Fullstack · AI",
+    "scroll": "Scroll down"
   },
   "about": {
-    "title": "About Me",
-    "p1": "Hello! I'm Tolmas. I aspire to become a Fullstack Developer. I have knowledge in React.js, Next.js, Node.js, Express.js, PostgreSQL, MongoDB and other modern technologies. By constantly learning and practicing, I aim to create user-friendly, fast, and beautiful fullstack applications.",
-    "p2": "I love not only writing code but also working on every detail and bringing the quality of the product to the highest level. I am learning REST API, GraphQL, Socket.io, JWT, OAuth 2.0, Docker and DevOps technologies. I would be glad to participate in your team or project.",
-    "skills": {
-      "frontend_desc": "React.js, Next.js, TypeScript, Tailwind CSS",
-      "backend_desc": "Node.js, Express.js, NestJS, Fastify",
-      "database_desc": "PostgreSQL, MongoDB, Prisma ORM, Redis",
-      "api_desc": "REST API, GraphQL, Socket.io",
-      "devops_desc": "Docker, Nginx, PM2, Vercel, Render",
-      "ai_desc": "OpenAI API, Gemini API, Axios"
-    }
-  },
-  "stats": {
-    "projects": "Projects",
-    "clients": "Clients",
-    "experience": "Years Experience",
-    "awards": "Awards"
-  },
-  "experience": {
-    "title": "Work Experience"
+    "eyebrow": "About",
+    "title": "About me",
+    "subtitle": "I work where technology, marketing and creative thinking meet.",
+    "bio": [
+      "I am a specialist with knowledge and hands-on experience in Digital Marketing, Fullstack Development and Prompt Engineering.",
+      "In Digital Marketing, I create, manage and optimize ad campaigns on Google Ads, Yandex Ads, Meta Ads and Telegram Ads.",
+      "I have practical experience researching target audiences, developing marketing strategies, managing ad budgets and analyzing KPIs.",
+      "I am also interested in building modern websites, fullstack development and automating workflows with AI tools."
+    ],
+    "profile": {
+      "name": "Tolmas Urinov",
+      "role": "Digital Marketing · Fullstack Developer · Prompt Engineer",
+      "location_label": "Location",
+      "location": "Tashkent, Uzbekistan",
+      "education_label": "Education",
+      "education": "Najot Ta’lim",
+      "education_period": "2024 – 2025",
+      "status_label": "Status",
+      "status": "Available for projects"
+    },
+    "directions_title": "Core focus areas",
+    "directions": [
+      {
+        "id": "marketing",
+        "title": "Digital Marketing",
+        "text": "Google Ads, Yandex Ads, Meta Ads, Telegram Ads"
+      },
+      {
+        "id": "fullstack",
+        "title": "Fullstack Development",
+        "text": "React JS, Next.js, Node.js"
+      },
+      {
+        "id": "ai",
+        "title": "Prompt Engineering",
+        "text": "AI tools and automation"
+      }
+    ],
+    "cta": "Contact me"
   },
   "services": {
-    "title": "Services"
+    "eyebrow": "Services",
+    "title": "Services I offer",
+    "subtitle": "Advertising, marketing and technology — in one place for your business.",
+    "more": "Details",
+    "less": "Close",
+    "items": [
+      {
+        "id": "meta",
+        "title": "Meta Ads",
+        "desc": "Ad campaigns that attract customers on Instagram and Facebook.",
+        "points": [
+          "Instagram and Facebook ads setup",
+          "Target audience research",
+          "Lead generation campaigns",
+          "Campaign optimization",
+          "Performance monitoring"
+        ]
+      },
+      {
+        "id": "google",
+        "title": "Google Ads",
+        "desc": "Reach customers already searching for you on Google Search and Shopping.",
+        "points": [
+          "Search Ads",
+          "Shopping Ads",
+          "Performance Max",
+          "Keyword research",
+          "Conversion tracking"
+        ]
+      },
+      {
+        "id": "yandex",
+        "title": "Yandex Ads",
+        "desc": "Search advertising and precise audience targeting with Yandex Direct.",
+        "points": [
+          "Yandex Direct",
+          "Search advertising",
+          "Audience targeting",
+          "Campaign optimization"
+        ]
+      },
+      {
+        "id": "smm",
+        "title": "SMM",
+        "desc": "A strategy to grow your brand on social media.",
+        "points": [
+          "Instagram strategy",
+          "Content planning",
+          "Social media development",
+          "Audience engagement"
+        ]
+      },
+      {
+        "id": "fullstack",
+        "title": "Fullstack Development",
+        "desc": "Modern, fast and responsive websites and applications.",
+        "points": [
+          "Modern website development",
+          "React JS",
+          "Next.js",
+          "Node.js",
+          "Backend integration"
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "AI & Prompt Engineering",
+        "desc": "Speed up and automate workflows with AI tools.",
+        "points": [
+          "AI tools integration",
+          "Prompt engineering",
+          "Workflow automation",
+          "Business process optimization"
+        ]
+      }
+    ]
   },
-  "techstack": {
-    "title": "Tech Stack"
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "Professional skills",
+    "subtitle": "Platforms and technologies I use in my daily work.",
+    "groups": [
+      {
+        "id": "marketing",
+        "title": "Digital Marketing",
+        "items": [
+          "Google Ads",
+          "Meta Ads",
+          "Yandex Ads",
+          "Telegram Ads"
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "Analytics",
+        "items": [
+          "Google Analytics",
+          "Yandex Metrica",
+          "Looker Studio"
+        ]
+      },
+      {
+        "id": "frontend",
+        "title": "Frontend",
+        "items": [
+          "React JS",
+          "Next.js",
+          "JavaScript",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "id": "backend",
+        "title": "Backend",
+        "items": [
+          "Node.js",
+          "NestJS",
+          "SQL",
+          "Docker"
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "AI",
+        "items": [
+          "Prompt Engineering",
+          "AI Tools",
+          "Automation"
+        ]
+      }
+    ]
   },
-  "testimonials": {
-    "title": "Testimonials"
+  "experience": {
+    "eyebrow": "Experience",
+    "title": "Work experience",
+    "subtitle": "My hands-on path in marketing and development.",
+    "tasks_label": "Responsibilities",
+    "current": "",
+    "jobs": [
+      {
+        "company": "Usmon Digital",
+        "role": "Digital Marketing",
+        "start": "June 2025",
+        "end": "November 2026",
+        "startISO": "2025-06",
+        "endISO": "2026-11",
+        "tasks": [
+          "Creating and managing Google Ads and Yandex Ads campaigns.",
+          "Developing marketing strategies.",
+          "Analyzing advertising performance.",
+          "Tracking KPIs.",
+          "Preparing reports with Google Analytics, Yandex Metrica and Looker Studio.",
+          "Optimizing advertising budgets.",
+          "Researching target audiences."
+        ]
+      },
+      {
+        "company": "IT Company",
+        "role": "Fullstack Development",
+        "start": "January 2025",
+        "end": "September 2025",
+        "startISO": "2025-01",
+        "endISO": "2025-09",
+        "tasks": [
+          "Building websites.",
+          "Frontend and backend development.",
+          "Working with React JS and Node.js.",
+          "Optimizing workflows with AI tools and Prompt Engineering.",
+          "Developing digital projects."
+        ]
+      }
+    ]
   },
   "projects": {
-    "title": "My Projects",
-    "p1_title": "E-Commerce Platform",
-    "p1_desc": "Modern online store. With full responsive design, cart system, and payment integration.",
-    "p2_title": "Finance Management App",
-    "p2_desc": "Convenient web app for tracking personal expenses and income. Includes charts and reports.",
-    "p3_title": "Real-time Chat App",
-    "p3_desc": "A platform that allows real-time communication between users."
+    "eyebrow": "Portfolio",
+    "title": "Selected projects",
+    "subtitle": "Projects I have built — with live demos and source code.",
+    "filters": {
+      "all": "All",
+      "marketing": "Digital Marketing",
+      "ads": "Ad campaigns",
+      "web": "Web Development",
+      "ai": "AI Automation"
+    },
+    "filter_label": "Filter projects by category",
+    "empty_title": "Projects in this category are coming soon",
+    "empty_text": "There are no public case studies here yet. Get in touch for details.",
+    "view": "View project",
+    "code": "Code",
+    "categories_label": "Category",
+    "items": {
+      "shop": {
+        "title": "E-Commerce Fullstack Platform",
+        "desc": "An online store with a React and Next.js frontend and a Node.js/Express backend: product catalog, cart, authentication and orders."
+      },
+      "saas": {
+        "title": "AI-Powered SaaS Application",
+        "desc": "A SaaS platform that generates content via the OpenAI API, built with Next.js, NestJS and MongoDB."
+      },
+      "chat": {
+        "title": "Real-time Chat Application",
+        "desc": "A chat app with live messaging over Socket.io, JWT authentication and a responsive interface."
+      }
+    },
+    "demo_badge": "Demo project"
+  },
+  "certificates": {
+    "eyebrow": "Sertifikatlar",
+    "title": "Sertifikatlar",
+    "subtitle": "Official training programs and platform certifications.",
+    "issuer_label": "Issued by",
+    "preview": "Preview",
+    "close": "Close",
+    "label": "Certificate"
   },
   "contact": {
-    "title": "Contact",
-    "subtitle": "Get in touch with me",
-    "desc": "You can write to me regarding new projects, questions, or collaboration offers. I look forward to working with you!",
-    "address_title": "Address",
-    "address_val": "Tashkent, Uzbekistan",
+    "eyebrow": "Contact",
+    "title": "Let’s work together",
+    "desc": "Planning to grow your business or start a new digital project? Get in touch with me.",
+    "phone_label": "Phone",
+    "email_label": "Email",
+    "location_label": "Location",
+    "location": "Tashkent, Chilonzor",
+    "telegram_btn": "Message on Telegram",
+    "email_btn": "Send an email",
+    "call_btn": "Call me",
     "form": {
-      "name": "Your Name",
-      "email": "Your Email",
-      "message": "Your Message",
-      "submit": "Send Message",
-      "placeholder_name": "John Doe",
-      "placeholder_email": "john@example.com",
-      "placeholder_message": "Hello, I wanted to talk to you about a project...",
-      "success_alert": "Message sent!"
+      "title": "Leave a message",
+      "name": "Your name",
+      "contact": "Phone or email",
+      "service": "Service",
+      "service_placeholder": "Choose a service",
+      "service_other": "Other",
+      "message": "Message",
+      "submit": "Open in email app",
+      "placeholder_name": "Enter your name",
+      "placeholder_contact": "+998 __ ___ __ __",
+      "placeholder_message": "Tell me briefly about your project...",
+      "note": "The form opens your email app with a ready message — you send it from there.",
+      "opened": "Your email app has opened. Review the message and press “Send”. If it didn’t open, reach me on Telegram or by phone.",
+      "mail_subject": "Request via portfolio"
     }
   },
   "footer": {
-    "rights": "All rights reserved."
+    "tagline": "Digital Marketing, Fullstack Development and Prompt Engineering.",
+    "nav_title": "Navigation",
+    "contact_title": "Contact",
+    "social_title": "Social",
+    "rights": "All rights reserved.",
+    "top": "Back to top"
   }
 }

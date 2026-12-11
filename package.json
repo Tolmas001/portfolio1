@@ -10,16 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tsparticles/engine": "^3.9.1",
-    "@tsparticles/react": "^3.0.0",
-    "@tsparticles/slim": "^3.9.1",
     "framer-motion": "^12.42.2",
     "i18next": "^26.3.6",
     "lucide-react": "^1.25.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
-    "react-i18next": "^17.0.10",
-    "tsparticles": "^3.9.1"
+    "react-i18next": "^17.0.10"
   },
   "devDependencies": {
     "@types/node": "^24.13.2",

@@ -1,103 +1,149 @@
 import React from 'react';
-import { Code, Database, Layout } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { motion, type Variants } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { ArrowRight, Bot, Code2, GraduationCap, MapPin, Megaphone } from 'lucide-react';
+import SectionHeader from './ui/SectionHeader';
+import SplitText from './ui/SplitText';
+import { fadeUp, popIn, stagger, viewportOnce } from '../lib/motion';
 import './About.css';
 
-// Fullstack skills component
+interface Direction {
+  id: string;
+  title: string;
+  text: string;
+}
+
+const DIRECTION_ICONS: Record<string, React.ReactNode> = {
+  marketing: <Megaphone size={20} />,
+  fullstack: <Code2 size={20} />,
+  ai: <Bot size={20} />,
+};
 
 const About: React.FC = () => {
   const { t } = useTranslation();
-
-  const skills = [
-    { name: 'React & Next.js', icon: <Layout size={24} />, desc: 'React.js, Next.js, TypeScript, Tailwind CSS', level: 95 },
-    { name: 'Backend', icon: <Database size={24} />, desc: 'Node.js, Express.js, NestJS, Fastify', level: 90 },
-    { name: 'Databases', icon: <Database size={24} />, desc: 'PostgreSQL, MongoDB, Prisma ORM, Redis', level: 85 },
-    { name: 'API Development', icon: <Code size={24} />, desc: 'REST API, GraphQL, Socket.io', level: 92 },
-    { name: 'DevOps', icon: <Code size={24} />, desc: 'Docker, Nginx, PM2, Vercel, Render', level: 80 },
-     { name: 'AI Integration', icon: <Code size={24} />, desc: 'OpenAI API, Gemini API, Axios', level: 88 }
-  ];
-
-  const fadeUpVariant: Variants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
-  };
-
-  const containerVariant: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15
-      }
-    }
-  };
+  const bio = t('about.bio', { returnObjects: true }) as string[];
+  const directions = t('about.directions', { returnObjects: true }) as Direction[];
 
   return (
-    <section id="about" className="section about">
+    <section id="about" className="section about" aria-labelledby="about-title">
       <div className="container">
-        <motion.h2 
-          className="section-title"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 0.5 }}
-        >
-          {t('about.title')}
-        </motion.h2>
-        
-        <div className="about-content">
-          <motion.div 
-            className="about-text glass"
+        <SectionHeader
+          id="about-title"
+          index="01"
+          eyebrow={t('about.eyebrow')}
+          title={t('about.title')}
+          subtitle={t('about.subtitle')}
+        />
+
+        <div className="about-grid">
+          {/* Profil kartasi */}
+          <motion.aside
+            className="card glow-border about-profile"
+            variants={fadeUp}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={fadeUpVariant}
+            viewport={viewportOnce}
+            aria-label={t('about.profile.name')}
           >
-            <p>{t('about.p1')}</p>
-            <p>{t('about.p2')}</p>
-          </motion.div>
-          
-          <motion.div 
-            className="skills-grid"
-            variants={containerVariant}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-          >
-            {skills.map((skill) => (
-              <motion.div 
-                key={skill.name} 
-                className="skill-card glass"
-                variants={fadeUpVariant}
-                whileHover={{ 
-                  y: -10, 
-                  boxShadow: "0 15px 30px rgba(56, 189, 248, 0.15)",
-                  borderColor: "var(--accent-primary)" 
-                }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <motion.div 
-                  className="skill-icon"
-                  whileHover={{ rotate: 10, scale: 1.1 }}
+            <div className="about-profile-head">
+              <span className="about-avatar-ring" aria-hidden="true" />
+              <img
+                src="/images/portrait.jpg"
+                alt=""
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                className="about-avatar"
+              />
+              <div>
+                <p className="about-profile-name">{t('about.profile.name')}</p>
+                <p className="about-profile-role">{t('about.profile.role')}</p>
+              </div>
+            </div>
+
+            <dl className="about-facts">
+              <div className="about-fact">
+                <dt>
+                  <MapPin size={16} aria-hidden="true" />
+                  {t('about.profile.location_label')}
+                </dt>
+                <dd>{t('about.profile.location')}</dd>
+              </div>
+              <div className="about-fact">
+                <dt>
+                  <GraduationCap size={16} aria-hidden="true" />
+                  {t('about.profile.education_label')}
+                </dt>
+                <dd>
+                  {t('about.profile.education')}
+                  <span className="about-fact-sub">{t('about.profile.education_period')}</span>
+                </dd>
+              </div>
+              <div className="about-fact">
+                <dt>
+                  <span className="status-dot" aria-hidden="true" />
+                  {t('about.profile.status_label')}
+                </dt>
+                <dd className="about-fact-accent">{t('about.profile.status')}</dd>
+              </div>
+            </dl>
+
+            <a href="#contact" className="btn btn-primary about-cta">
+              {t('about.cta')}
+              <ArrowRight size={18} className="btn-arrow" aria-hidden="true" />
+            </a>
+          </motion.aside>
+
+          {/* Bio + yo'nalishlar */}
+          <div className="about-main">
+            <motion.div
+              className="about-bio"
+              variants={stagger(0.08)}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+            >
+              {bio.map((p, i) =>
+                i === 0 ? (
+                  <p key={p} className="about-bio-lead">
+                    <SplitText text={p} step={0.025} />
+                  </p>
+                ) : (
+                  <motion.p key={p} variants={fadeUp}>
+                    {p}
+                  </motion.p>
+                ),
+              )}
+            </motion.div>
+
+            <h3 className="about-directions-title">{t('about.directions_title')}</h3>
+            <motion.ul
+              className="about-directions"
+              variants={stagger(0.15)}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+            >
+              {directions.map((d, i) => (
+                <motion.li
+                  key={d.id}
+                  className="card card-interactive shimmer about-direction"
+                  variants={popIn}
+                  style={{ '--delay': `${i * 1.2}s` } as React.CSSProperties}
                 >
-                  {skill.icon}
-                </motion.div>
-                <h3>{skill.name}</h3>
-                <p className="text-muted">{skill.desc}</p>
-                <div className="skill-progress">
-                  <motion.div 
-                    className="skill-progress-bar"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1, delay: 0.3 }}
-                  />
-                  <span className="skill-level">{skill.level}%</span>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+                  <div className="about-direction-top">
+                    <span className="icon-tile icon-bob" aria-hidden="true" style={{ animationDelay: `${i * -0.8}s` }}>
+                      {DIRECTION_ICONS[d.id]}
+                    </span>
+                    <span className="about-direction-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h4>{d.title}</h4>
+                  <p>{d.text}</p>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </div>
         </div>
       </div>
     </section>

@@ -1,77 +1,335 @@
 {
-  "navbar": {
-    "about": "Men Haqimda",
+  "meta": {
+    "skip": "Asosiy kontentga o‘tish"
+  },
+  "nav": {
+    "home": "Bosh sahifa",
+    "about": "Men haqimda",
     "services": "Xizmatlar",
-    "techstack": "Texnologiyalar",
+    "experience": "Tajriba",
     "projects": "Loyihalar",
-    "contact": "Bog'lanish"
+    "certificates": "Sertifikatlar",
+    "contact": "Bog‘lanish",
+    "open_menu": "Menyuni ochish",
+    "close_menu": "Menyuni yopish",
+    "switch_lang": "Tilni almashtirish (English)",
+    "cta": "Bog‘lanish",
+    "primary": "Asosiy navigatsiya"
   },
   "hero": {
-    "greeting": "Assalomu alaykum, men",
-    "role": "Junior Fullstack Dasturchi",
-    "description": "Men zamonaviy, tez ishlashga qodir va chiroyli dizaynga ega fullstack ilovalar yaratishga qiziqaman. React.js, Next.js, Node.js, Express.js, PostgreSQL, MongoDB va boshqa texnologiyalarda bilimga egaman va o'rganishda davom etmoqdaman.",
-    "view_projects": "Loyihalarni ko'rish",
-    "download_cv": "Rezyumeni yuklab olish",
-    "image_placeholder": "Rasm joyi"
+    "label": "Loyihalar uchun ochiqman",
+    "heading": [
+      "Digital Marketing.",
+      "Technology.",
+      "Creative Solutions."
+    ],
+    "lead": "Bizneslar uchun raqamli strategiyalar va zamonaviy texnologik yechimlar yarataman.",
+    "description": "Google Ads, Meta Ads, Yandex Ads, Fullstack Development va AI texnologiyalari orqali bizneslarning raqamli rivojlanishiga yordam beraman.",
+    "cta_projects": "Loyihalarimni ko‘rish",
+    "cta_contact": "Men bilan bog‘lanish",
+    "directions": [
+      "Digital Marketing",
+      "Fullstack Development",
+      "Prompt Engineering"
+    ],
+    "directions_label": "Yo‘nalishlar",
+    "portrait_alt": "Tolmas Urinov — portret",
+    "name": "Tolmas Urinov",
+    "caption": "Digital Marketing · Fullstack · AI",
+    "scroll": "Pastga aylantiring"
   },
   "about": {
-    "title": "Men Haqimda",
-    "p1": "Salom! Men Tolmas. Fullstack dasturchi bo'lishni maqsad qilganman. React.js, Next.js, Node.js, Express.js, PostgreSQL, MongoDB va boshqa zamonaviy texnologiyalarda bilimga egaman. O'z ustimda tinimsiz o'rganish va amaliyot qilish orqali foydalanuvchilarga qulay, tez ishlaydigan va chiroyli fullstack ilovalar yaratishni maqsad qilganman.",
-    "p2": "Men nafaqat kod yozishni, balki har bir detal ustida ishlashni va mahsulotning sifatini eng yuqori darajaga olib chiqishni yaxshi ko'raman. REST API, GraphQL, Socket.io, JWT, OAuth 2.0, Docker va DevOps texnologiyalarini o'rganmoqdaman. Sizning jamoangizda yoki loyihangizda ishtirok etishdan mamnun bo'laman.",
-    "skills": {
-      "frontend_desc": "React.js, Next.js, TypeScript, Tailwind CSS",
-      "backend_desc": "Node.js, Express.js, NestJS, Fastify",
-      "database_desc": "PostgreSQL, MongoDB, Prisma ORM, Redis",
-      "api_desc": "REST API, GraphQL, Socket.io",
-      "devops_desc": "Docker, Nginx, PM2, Vercel, Render",
-      "ai_desc": "OpenAI API, Gemini API, Axios"
-    }
-  },
-  "stats": {
-    "projects": "Loyihalar",
-    "clients": "Mijozlar",
-    "experience": "Yillik tajriba",
-    "awards": "Mukofotlar"
-  },
-  "experience": {
-    "title": "Ish Tajribam"
+    "eyebrow": "Men haqimda",
+    "title": "Men haqimda",
+    "subtitle": "Texnologiya, marketing va kreativ fikrlash kesishgan nuqtada ishlayman.",
+    "bio": [
+      "Men Digital Marketing, Fullstack Development va Prompt Engineering yo‘nalishlarida bilim hamda amaliy tajribaga ega mutaxassisman.",
+      "Digital Marketing sohasida Google Ads, Yandex Ads, Meta Ads va Telegram Ads platformalarida reklama kampaniyalarini yaratish, boshqarish va optimallashtirish bilan shug‘ullanaman.",
+      "Maqsadli auditoriyani o‘rganish, marketing strategiyalarini ishlab chiqish, reklama budjetlarini boshqarish va KPI ko‘rsatkichlarini tahlil qilish bo‘yicha amaliy tajribam bor.",
+      "Shuningdek, zamonaviy veb-saytlar yaratish, Fullstack dasturlash va AI vositalari yordamida ish jarayonlarini avtomatlashtirishga qiziqaman."
+    ],
+    "profile": {
+      "name": "Tolmas Urinov",
+      "role": "Digital Marketing · Fullstack Developer · Prompt Engineer",
+      "location_label": "Joylashuv",
+      "location": "Toshkent, O‘zbekiston",
+      "education_label": "Ta’lim",
+      "education": "Najot Ta’lim",
+      "education_period": "2024 – 2025",
+      "status_label": "Holat",
+      "status": "Loyihalar uchun ochiq"
+    },
+    "directions_title": "Asosiy yo‘nalishlar",
+    "directions": [
+      {
+        "id": "marketing",
+        "title": "Digital Marketing",
+        "text": "Google Ads, Yandex Ads, Meta Ads, Telegram Ads"
+      },
+      {
+        "id": "fullstack",
+        "title": "Fullstack Development",
+        "text": "React JS, Next.js, Node.js"
+      },
+      {
+        "id": "ai",
+        "title": "Prompt Engineering",
+        "text": "AI vositalari va avtomatlashtirish"
+      }
+    ],
+    "cta": "Men bilan bog‘lanish"
   },
   "services": {
-    "title": "Xizmatlar"
+    "eyebrow": "Xizmatlar",
+    "title": "Men taklif qiladigan xizmatlar",
+    "subtitle": "Reklama, marketing va texnologiya — biznesingiz uchun bir joyda.",
+    "more": "Batafsil",
+    "less": "Yopish",
+    "items": [
+      {
+        "id": "meta",
+        "title": "Meta Ads",
+        "desc": "Instagram va Facebook’da mijozlarni jalb qiluvchi reklama kampaniyalari.",
+        "points": [
+          "Instagram va Facebook reklamalarini sozlash",
+          "Maqsadli auditoriyani tadqiq qilish",
+          "Lead generation kampaniyalari",
+          "Kampaniyalarni optimallashtirish",
+          "Samaradorlik monitoringi"
+        ]
+      },
+      {
+        "id": "google",
+        "title": "Google Ads",
+        "desc": "Google qidiruvi va xaridlar bo‘limida sizni izlayotgan mijozlarga chiqish.",
+        "points": [
+          "Search Ads",
+          "Shopping Ads",
+          "Performance Max",
+          "Kalit so‘zlar tadqiqoti",
+          "Konversiyalarni kuzatish"
+        ]
+      },
+      {
+        "id": "yandex",
+        "title": "Yandex Ads",
+        "desc": "Yandex Direct orqali qidiruv reklamasi va aniq auditoriya targetingi.",
+        "points": [
+          "Yandex Direct",
+          "Qidiruv reklamasi",
+          "Auditoriya targetingi",
+          "Kampaniyalarni optimallashtirish"
+        ]
+      },
+      {
+        "id": "smm",
+        "title": "SMM",
+        "desc": "Ijtimoiy tarmoqlarda brendingizni rivojlantirish strategiyasi.",
+        "points": [
+          "Instagram strategiyasi",
+          "Kontent rejalashtirish",
+          "Ijtimoiy tarmoqlarni rivojlantirish",
+          "Auditoriya bilan faol muloqot"
+        ]
+      },
+      {
+        "id": "fullstack",
+        "title": "Fullstack Development",
+        "desc": "Zamonaviy, tez va moslashuvchan veb-saytlar hamda ilovalar.",
+        "points": [
+          "Zamonaviy veb-saytlar yaratish",
+          "React JS",
+          "Next.js",
+          "Node.js",
+          "Backend integratsiyasi"
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "AI & Prompt Engineering",
+        "desc": "AI vositalari bilan ish jarayonlarini tezlashtirish va avtomatlashtirish.",
+        "points": [
+          "AI vositalarini integratsiya qilish",
+          "Prompt engineering",
+          "Ish jarayonlarini avtomatlashtirish",
+          "Biznes jarayonlarini optimallashtirish"
+        ]
+      }
+    ]
   },
-  "techstack": {
-    "title": "Texnologiyalar"
+  "skills": {
+    "eyebrow": "Ko‘nikmalar",
+    "title": "Professional ko‘nikmalar",
+    "subtitle": "Kundalik ishimda foydalanadigan platformalar va texnologiyalar.",
+    "groups": [
+      {
+        "id": "marketing",
+        "title": "Digital Marketing",
+        "items": [
+          "Google Ads",
+          "Meta Ads",
+          "Yandex Ads",
+          "Telegram Ads"
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "Analytics",
+        "items": [
+          "Google Analytics",
+          "Yandex Metrica",
+          "Looker Studio"
+        ]
+      },
+      {
+        "id": "frontend",
+        "title": "Frontend",
+        "items": [
+          "React JS",
+          "Next.js",
+          "JavaScript",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "id": "backend",
+        "title": "Backend",
+        "items": [
+          "Node.js",
+          "NestJS",
+          "SQL",
+          "Docker"
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "AI",
+        "items": [
+          "Prompt Engineering",
+          "AI Tools",
+          "Automation"
+        ]
+      }
+    ]
   },
-  "testimonials": {
-    "title": "Fikrlar"
+  "experience": {
+    "eyebrow": "Tajriba",
+    "title": "Ish tajribasi",
+    "subtitle": "Marketing va dasturlashdagi amaliy ish yo‘lim.",
+    "tasks_label": "Vazifalar",
+    "current": "",
+    "jobs": [
+      {
+        "company": "Usmon Digital",
+        "role": "Digital Marketing",
+        "start": "Iyun 2025",
+        "end": "Noyabr 2026",
+        "startISO": "2025-06",
+        "endISO": "2026-11",
+        "tasks": [
+          "Google Ads va Yandex Ads kampaniyalarini yaratish va boshqarish.",
+          "Marketing strategiyalarini ishlab chiqish.",
+          "Reklama samaradorligini tahlil qilish.",
+          "KPI ko‘rsatkichlarini kuzatish.",
+          "Google Analytics, Yandex Metrica va Looker Studio orqali hisobotlar tayyorlash.",
+          "Reklama budjetlarini optimallashtirish.",
+          "Maqsadli auditoriyani o‘rganish."
+        ]
+      },
+      {
+        "company": "IT Company",
+        "role": "Fullstack Development",
+        "start": "Yanvar 2025",
+        "end": "Sentabr 2025",
+        "startISO": "2025-01",
+        "endISO": "2025-09",
+        "tasks": [
+          "Veb-saytlar yaratish.",
+          "Frontend va Backend dasturlash.",
+          "React JS va Node.js texnologiyalari bilan ishlash.",
+          "AI vositalari va Prompt Engineering yordamida ish jarayonlarini optimallashtirish.",
+          "Raqamli loyihalarni ishlab chiqish."
+        ]
+      }
+    ]
   },
   "projects": {
-    "title": "Mening Loyihalarim",
-    "p1_title": "E-Commerce Platforma",
-    "p1_desc": "Zamonaviy onlayn do'kon. To'liq responsiv dizayn, savat tizimi va to'lov integratsiyasi bilan.",
-    "p2_title": "Moliya Boshqaruvi Ilovasi",
-    "p2_desc": "Shaxsiy xarajatlar va daromadlarni kuzatib boruvchi qulay web ilova. Grafiklar va hisobotlar mavjud.",
-    "p3_title": "Real-time Chat Ilovasi",
-    "p3_desc": "Foydalanuvchilar o'rtasida jonli muloqot qilish imkonini beruvchi platforma."
+    "eyebrow": "Portfolio",
+    "title": "Tanlangan loyihalar",
+    "subtitle": "Ishlab chiqqan loyihalarim — jonli demo va manba kodi bilan.",
+    "filters": {
+      "all": "Barchasi",
+      "marketing": "Digital Marketing",
+      "ads": "Reklama kampaniyalari",
+      "web": "Web Development",
+      "ai": "AI Automation"
+    },
+    "filter_label": "Loyihalarni yo‘nalish bo‘yicha saralash",
+    "empty_title": "Bu yo‘nalishdagi loyihalar tez orada qo‘shiladi",
+    "empty_text": "Hozircha bu yerda ommaga ko‘rsatiladigan keys yo‘q. Batafsil ma’lumot uchun men bilan bog‘laning.",
+    "view": "Loyihani ko‘rish",
+    "code": "Kod",
+    "categories_label": "Yo‘nalish",
+    "items": {
+      "shop": {
+        "title": "E-Commerce Fullstack Platforma",
+        "desc": "React va Next.js frontend hamda Node.js/Express backend’ga ega onlayn do‘kon: mahsulotlar katalogi, savat, autentifikatsiya va buyurtmalar."
+      },
+      "saas": {
+        "title": "AI-Powered SaaS ilova",
+        "desc": "OpenAI API integratsiyasi bilan kontent yaratuvchi SaaS platforma: Next.js, NestJS va MongoDB asosida."
+      },
+      "chat": {
+        "title": "Real-time Chat ilovasi",
+        "desc": "Socket.io orqali jonli xabar almashinuvi, JWT autentifikatsiyasi va moslashuvchan interfeysga ega chat ilova."
+      }
+    },
+    "demo_badge": "Demo loyiha"
+  },
+  "certificates": {
+    "eyebrow": "Sertifikatlar",
+    "title": "Sertifikatlar",
+    "subtitle": "Rasmiy o‘quv dasturlari va platforma sertifikatlari.",
+    "issuer_label": "Beruvchi",
+    "preview": "Ko‘rish",
+    "close": "Yopish",
+    "label": "Sertifikat"
   },
   "contact": {
-    "title": "Bog'lanish",
-    "subtitle": "Men bilan bog'laning",
-    "desc": "Yangi loyihalar, savollar yoki hamkorlik takliflari bo'yicha menga yozishingiz mumkin. Siz bilan ishlashdan xursand bo'laman!",
-    "address_title": "Manzil",
-    "address_val": "Toshkent, O'zbekiston",
+    "eyebrow": "Bog‘lanish",
+    "title": "Keling, birgalikda ishlaymiz",
+    "desc": "Biznesingizni rivojlantirish yoki yangi raqamli loyiha boshlashni rejalashtiryapsizmi? Men bilan bog‘laning.",
+    "phone_label": "Telefon",
+    "email_label": "Email",
+    "location_label": "Manzil",
+    "location": "Toshkent, Chilonzor",
+    "telegram_btn": "Telegram orqali bog‘lanish",
+    "email_btn": "Email yuborish",
+    "call_btn": "Telefon qilish",
     "form": {
+      "title": "Xabar qoldiring",
       "name": "Ismingiz",
-      "email": "Email manzilingiz",
-      "message": "Xabaringiz",
-      "submit": "Yuborish",
-      "placeholder_name": "John Doe",
-      "placeholder_email": "john@example.com",
-      "placeholder_message": "Salom, men siz bilan loyiha bo'yicha gaplashmoqchi edim...",
-      "success_alert": "Xabar yuborildi!"
+      "contact": "Telefon yoki email",
+      "service": "Xizmat turi",
+      "service_placeholder": "Xizmatni tanlang",
+      "service_other": "Boshqa",
+      "message": "Xabar",
+      "submit": "Email ilovasida ochish",
+      "placeholder_name": "Ismingizni kiriting",
+      "placeholder_contact": "+998 __ ___ __ __",
+      "placeholder_message": "Loyihangiz haqida qisqacha yozing...",
+      "note": "Forma email ilovangizni tayyor xat bilan ochadi — xabarni o‘sha yerdan yuborasiz.",
+      "opened": "Email ilovangiz ochildi. Xatni tekshirib, “Yuborish” tugmasini bosing. Agar ilova ochilmagan bo‘lsa, Telegram yoki telefon orqali bog‘laning.",
+      "mail_subject": "Portfolio orqali so‘rov"
     }
   },
   "footer": {
-    "rights": "Barcha huquqlar himoyalangan."
+    "tagline": "Digital Marketing, Fullstack Development va Prompt Engineering.",
+    "nav_title": "Navigatsiya",
+    "contact_title": "Aloqa",
+    "social_title": "Ijtimoiy tarmoqlar",
+    "rights": "Barcha huquqlar himoyalangan.",
+    "top": "Yuqoriga qaytish"
   }
 }

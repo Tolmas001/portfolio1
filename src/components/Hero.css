@@ -1,221 +1,446 @@
 .hero {
-  min-height: 100vh;
+  position: relative;
+  min-height: 100svh;
   display: flex;
   align-items: center;
-  position: relative;
+  padding: calc(var(--nav-height) + 3rem) 0 6rem;
   overflow: hidden;
-  overflow-x: hidden;
-  background: 
-    radial-gradient(ellipse at 20% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-    radial-gradient(ellipse at 50% 50%, rgba(244, 63, 94, 0.1) 0%, transparent 50%);
+  isolation: isolate;
 }
 
-.hero-container {
+/* ---------- Background ---------- */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: -64px 0 0 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 60% 40%, #000 15%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 60% 40%, #000 15%, transparent 75%);
+  animation: grid-move 8s linear infinite;
+}
+
+@keyframes grid-move {
+  to { transform: translateY(64px); }
+}
+
+/* Gridda yuguruvchi nur chiziqlari */
+.hero-beam {
+  position: absolute;
+  height: 1px;
+  width: 220px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 12px var(--accent);
+  opacity: 0;
+}
+
+.hero-beam--1 {
+  top: 28%;
+  animation: beam-x 7s ease-in-out infinite;
+}
+
+.hero-beam--2 {
+  top: 66%;
+  animation: beam-x 9s ease-in-out infinite 3s;
+}
+
+@keyframes beam-x {
+  0% { left: -20%; opacity: 0; }
+  10% { opacity: 1; }
+  60% { opacity: 1; }
+  70%, 100% { left: 110%; opacity: 0; }
+}
+
+.hero-glow {
+  position: absolute;
+  top: 6%;
+  right: 4%;
+  width: min(700px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 40%, rgba(183, 255, 74, 0.2), transparent 55%),
+    radial-gradient(circle at 70% 70%, rgba(74, 255, 210, 0.12), transparent 55%);
+  filter: blur(30px);
+  animation: hero-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes hero-drift {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate3d(-90px, 60px, 0) scale(1.15) rotate(40deg); }
+}
+
+/* ---------- Layout ---------- */
+.hero-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-  position: relative;
-  z-index: 10;
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
 
-.hero-greeting {
-  color: var(--accent-primary);
-  font-weight: 500;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
-  letter-spacing: 1px;
+.hero-label {
+  margin-bottom: 1.75rem;
 }
 
 .hero-title {
-  font-size: 4.5rem;
-  margin-bottom: 1.5rem;
+  font-size: var(--fs-display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  margin-bottom: 2rem;
+  perspective: 600px;
+}
+
+.hero-title-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-char {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+/* gradient qatorda harflar to'lqinsimon navbat bilan yaltiraydi */
+.hero-title-line--accent .hero-char {
+  padding-bottom: 0.06em;
+}
+
+.hero-lead {
+  font-size: var(--fs-lead);
+  font-weight: 500;
+  color: var(--text);
+  max-width: 34ch;
+  margin-bottom: 0.85rem;
+  line-height: 1.5;
 }
 
 .hero-description {
-  color: var(--text-secondary);
-  font-size: 1.15rem;
-  max-width: 500px;
-  margin-bottom: 2.5rem;
+  color: var(--text-2);
+  max-width: 54ch;
+  margin-bottom: 2.25rem;
 }
 
 .hero-cta {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
 }
 
+.hero-directions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.hero-directions li {
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.hero-directions li.is-active {
+  color: var(--accent);
+  text-shadow: 0 0 14px rgba(183, 255, 74, 0.5);
+}
+
+.hero-directions li + li::before {
+  content: '|';
+  margin: 0 0.9rem;
+  color: var(--text-3);
+  text-shadow: none;
+}
+
+/* ---------- Visual ---------- */
 .hero-visual {
   position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-self: center;
+  width: min(100%, 400px);
 }
 
-.hero-image-wrapper {
-  width: 350px;
-  height: 450px;
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--glass-bg);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+.hero-visual-inner {
+  position: relative;
+  container-type: inline-size;
+}
+
+.hero-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.hero-ring--1 {
+  width: 148%;
+  aspect-ratio: 1;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  animation: spin 50s linear infinite;
+}
+
+.hero-ring--2 {
+  width: 118%;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  background: conic-gradient(from 0deg, transparent 0 70%, var(--accent) 85%, transparent 100%) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 6s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+.hero-portrait {
   position: relative;
   z-index: 2;
+  aspect-ratio: 4 / 5;
+  border-radius: 28px;
   overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.9), 0 0 60px -20px rgba(183, 255, 74, 0.35);
+  animation: bob 7s ease-in-out infinite;
 }
 
-.hero-placeholder-image {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
+.hero-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(16, 17, 20, 0) 50%, rgba(16, 17, 20, 0.95) 100%);
+  pointer-events: none;
 }
 
-.profile-icon {
-  width: 120px;
-  height: 120px;
-}
-
-.hero-image {
+.hero-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 20px;
+  object-position: center 30%;
+  filter: saturate(0.9) contrast(1.05);
 }
 
-.hero-blob {
+/* Portret bo'ylab yuguruvchi skaner chizig'i */
+.hero-portrait-scan {
   position: absolute;
-  width: 300px;
-  height: 300px;
-  background: var(--accent-primary);
-  border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.3;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(183, 255, 74, 0.14) 80%, rgba(183, 255, 74, 0.6) 100%);
+  border-bottom: 1px solid rgba(183, 255, 74, 0.8);
+  mix-blend-mode: screen;
+  animation: scan 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-110%); opacity: 0; }
+  10% { opacity: 1; }
+  55% { transform: translateY(340%); opacity: 1; }
+  65%, 100% { transform: translateY(340%); opacity: 0; }
+}
+
+.hero-caption {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.hero-caption-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.hero-caption-role {
+  position: relative;
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero-caption-role > span {
+  display: block;
+}
+
+/* ---------- Orbit badges ---------- */
+/* Orbita portret ortidan aylanadi: badge'lar orqaga o'tib, yana chiqadi */
+.hero-orbit {
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  top: 50%;
+  animation: spin 36s linear infinite;
+  pointer-events: none;
+}
+
+.hero-orbit-item {
+  position: absolute;
   left: 50%;
-  transform: translate(-50%, -50%);
-  animation: blob 10s infinite;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--angle)) translateX(74cqw) rotate(calc(-1 * var(--angle)));
 }
 
-.hero-blob.secondary {
-  background: var(--accent-secondary);
-  width: 250px;
-  height: 250px;
-  top: 30%;
-  left: 60%;
-  animation-delay: 2s;
+.hero-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: rgba(27, 29, 34, 0.85);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+  /* orbita aylanishini qoplab, badge'ni tik ushlab turadi */
+  animation: spin 36s linear infinite reverse;
 }
 
-@media (max-width: 992px) {
-  .hero-container {
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ---------- Scroll cue ---------- */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  translate: -50% 0;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-3);
+}
+
+.hero-scroll-wheel {
+  position: relative;
+  width: 24px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+}
+
+.hero-scroll-wheel::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+.hero-scroll svg {
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--nav-height) + 2.5rem);
+    padding-bottom: 5rem;
+  }
+
+  .hero-inner {
     grid-template-columns: 1fr;
-    text-align: center;
-    padding-top: 100px;
-    gap: 2rem;
-  }
-
-  .hero-description {
-    margin: 0 auto 2rem auto;
-  }
-
-  .hero-cta {
-    justify-content: center;
-  }
-
-  .hero-title {
-    font-size: 3rem;
   }
 
   .hero-visual {
-    margin-top: 2rem;
+    width: min(62%, 340px);
+    margin: 3rem auto 2rem;
+  }
+
+  .hero-scroll {
+    display: none;
   }
 }
 
-@media (max-width: 768px) {
-  .hero-title {
-    font-size: 3rem;
-  }
-
-  .hero-description {
-    font-size: 1.05rem;
-  }
-
-  .hero-cta {
-    gap: 0.75rem;
-  }
-
-  .hero-image-wrapper {
-    width: 280px;
-    height: 360px;
-  }
-
-  .hero-blob {
-    width: 220px;
-    height: 220px;
-  }
-
-  .hero-blob.secondary {
-    width: 180px;
-    height: 180px;
-  }
-}
-
-@media (max-width: 576px) {
-  .hero-container {
-    padding-top: 90px;
-    gap: 1.5rem;
-  }
-
-  .hero-title {
-    font-size: 2rem;
-  }
-
-  .hero-cta {
-    flex-direction: column;
-    width: 100%;
+@media (max-width: 560px) {
+  .hero-title-line {
+    white-space: normal;
   }
 
   .hero-cta .btn {
-    width: 100%;
-    justify-content: center;
+    flex: 1 1 100%;
   }
 
-  .hero-image-wrapper {
-    width: 220px;
-    height: 280px;
+  .hero-visual {
+    width: 60%;
   }
 
-  .hero-greeting {
-    font-size: 0.9rem;
+  .hero-orbit-item {
+    transform: rotate(var(--angle)) translateX(76cqw) rotate(calc(-1 * var(--angle)));
   }
 
-  .hero-description {
-    font-size: 0.95rem;
+  .hero-badge {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.6rem;
   }
 
-  .hero-blob {
-    width: 150px;
-    height: 150px;
+  .hero-directions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    font-size: 0.72rem;
   }
 
-  .hero-blob.secondary {
-    width: 120px;
-    height: 120px;
+  .hero-directions li::before,
+  .hero-directions li + li::before {
+    content: '—';
+    margin: 0 0.6rem 0 0;
   }
-}
-
-.cursor {
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
 }

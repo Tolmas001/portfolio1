@@ -1,41 +1,44 @@
+import { MotionConfig } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Stats from './components/Stats';
 import Services from './components/Services';
-import TechStack from './components/TechStack';
+import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
-import Testimonials from './components/Testimonials';
+import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
-import FloatingSocial from './components/FloatingSocial';
-import Preloader from './components/Preloader';
-import useScrollReveal from './hooks/useScrollReveal';
+import MarqueeBand from './components/MarqueeBand';
+import ScrollProgress from './components/ui/ScrollProgress';
+import AmbientBackground from './components/ui/AmbientBackground';
 
 function App() {
-  useScrollReveal();
+  const { t } = useTranslation();
 
   return (
-    <>
-      <Preloader />
+    // Foydalanuvchi tizimida "harakatni kamaytirish" yoqilgan bo'lsa, animatsiyalar o'chadi
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="skip-link">{t('meta.skip')}</a>
+      <AmbientBackground />
+      <ScrollProgress />
       <Navbar />
-      <FloatingSocial />
-      <main>
+      <main id="main">
         <Hero />
+        <MarqueeBand />
         <About />
-        <Stats />
         <Services />
-        <TechStack />
+        <Skills />
         <Experience />
         <Projects />
-        <Testimonials />
+        <Certificates />
         <Contact />
       </main>
       <Footer />
       <BackToTop />
-    </>
+    </MotionConfig>
   );
 }
 

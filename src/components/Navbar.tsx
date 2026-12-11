@@ -1,156 +1,131 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Code, Briefcase, Sun, Moon, Globe } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../context/ThemeContext';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { NAV_SECTIONS } from '../data/profile';
+import useActiveSection from '../hooks/useActiveSection';
+import useScrolled from '../hooks/useScrolled';
+import { EASE } from '../lib/motion';
 import './Navbar.css';
 
 const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { t, i18n } = useTranslation();
-  const { theme, toggleTheme } = useTheme();
+  const [open, setOpen] = useState(false);
+  const scrolled = useScrolled();
+  const active = useActiveSection(NAV_SECTIONS);
+  const nextLang = i18n.language === 'uz' ? 'en' : 'uz';
 
+  // Mobil menyu ochiq bo'lsa: sahifa scroll'ini bloklash va Escape bilan yopish
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onResize = () => window.innerWidth > 960 && setOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('resize', onResize);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('resize', onResize);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [open]);
 
-  const navLinks = [
-    { name: t('navbar.about'), href: '#about' },
-    { name: t('navbar.services'), href: '#services' },
-    { name: t('navbar.techstack'), href: '#techstack' },
-    { name: t('navbar.projects'), href: '#projects' },
-    { name: t('navbar.contact'), href: '#contact' },
-  ];
-
-  const toggleLanguage = () => {
-    const nextLang = i18n.language === 'uz' ? 'en' : 'uz';
-    i18n.changeLanguage(nextLang);
-  };
+  const links = NAV_SECTIONS.map((id) => ({ id, href: `#${id}`, label: t(`nav.${id}`) }));
 
   return (
-    <motion.nav 
-      className={`navbar ${isScrolled ? 'glass scrolled' : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: "spring", stiffness: 100, damping: 20 }}
-    >
-      <div className="container navbar-container">
-        <motion.a 
-          href="#" 
-          className="logo"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          Tolmas Urinov<span className="highlight">.</span>
-        </motion.a>
+    <header className={`nav${scrolled || open ? ' nav--scrolled' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#home" className="nav-logo" aria-label="Tolmas — bosh sahifa">
+          TOLMAS<span className="nav-logo-dot">.</span>
+        </a>
 
-        {/* Desktop Nav */}
-        <div className="desktop-nav">
+        <nav className="nav-desktop" aria-label={t('nav.primary')}>
           <ul className="nav-links">
-            {navLinks.map((link, index) => (
-              <motion.li 
-                key={link.name}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 + 0.3 }}
-              >
-                <a href={link.href} className="nav-link">{link.name}</a>
-              </motion.li>
+            {links.map((link) => (
+              <li key={link.id}>
+                <a
+                  href={link.href}
+                  className={`nav-link${active === link.id ? ' is-active' : ''}`}
+                  aria-current={active === link.id ? 'location' : undefined}
+                >
+                  {active === link.id && (
+                    <motion.span layoutId="nav-pill" className="nav-pill" transition={{ duration: 0.45, ease: EASE }} />
+                  )}
+                  <span className="nav-link-text">{link.label}</span>
+                </a>
+              </li>
             ))}
           </ul>
-          
-          <motion.div 
-            className="controls"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
-            <motion.button 
-              onClick={toggleLanguage} 
-              className="control-btn" 
-              title="O'zbek / English"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-            >
-              <Globe size={18} />
-              <span className="lang-text">{i18n.language.toUpperCase()}</span>
-            </motion.button>
-            <motion.button 
-              onClick={toggleTheme} 
-              className="control-btn" 
-              title="Kun / Tun"
-              whileHover={{ scale: 1.1, rotate: 15 }}
-              whileTap={{ scale: 0.9, rotate: -15 }}
-            >
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-            </motion.button>
-          </motion.div>
+        </nav>
 
-          <motion.div 
-            className="social-links"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8 }}
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="nav-lang"
+            onClick={() => i18n.changeLanguage(nextLang)}
+            aria-label={t('nav.switch_lang')}
           >
-            <a href="https://github.com/Tolmas001" target="_blank" rel="noreferrer"><Code size={20} /></a>
-            <a href="https://www.linkedin.com/in/tolmas-o-rinov-tohir-o-g-li-b34b04350/" target="_blank" rel="noreferrer"><Briefcase size={20} /></a>
-          </motion.div>
-        </div>
-
-        {/* Mobile Toggle */}
-        <div className="mobile-controls">
-          <button onClick={toggleTheme} className="control-btn mobile-only">
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {i18n.language === 'uz' ? 'UZ' : 'EN'}
           </button>
-          <button onClick={toggleLanguage} className="control-btn mobile-only">
-            <span className="lang-text">{i18n.language.toUpperCase()}</span>
-          </button>
-          <button 
-            className="mobile-toggle"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          <a href="#contact" className="btn btn-primary btn-sm nav-cta">
+            {t('nav.cta')}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+          <button
+            type="button"
+            className="nav-toggle"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t('nav.close_menu') : t('nav.open_menu')}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
       <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div 
-            className={`mobile-nav glass`}
-            initial={{ y: "-100%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "-100%", opacity: 0 }}
-            transition={{ type: "spring", stiffness: 200, damping: 25 }}
+        {open && (
+          <motion.nav
+            id="mobile-menu"
+            className="nav-mobile"
+            aria-label={t('nav.primary')}
+            initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
+            exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
+            transition={{ duration: 0.5, ease: EASE }}
           >
-            <ul className="mobile-nav-links">
-              {navLinks.map((link, index) => (
-                <motion.li 
-                  key={link.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
+            <motion.ul
+              className="nav-mobile-links"
+              initial="hidden"
+              animate="visible"
+              variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } } }}
+            >
+              {links.map((link, i) => (
+                <motion.li
+                  key={link.id}
+                  variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: EASE } } }}
                 >
-                  <a 
-                    href={link.href} 
-                    className="mobile-nav-link"
-                    onClick={() => setIsMobileMenuOpen(false)}
+                  <a
+                    href={link.href}
+                    className={`nav-mobile-link${active === link.id ? ' is-active' : ''}`}
+                    aria-current={active === link.id ? 'location' : undefined}
+                    onClick={() => setOpen(false)}
                   >
-                    {link.name}
+                    <span className="nav-mobile-num">{String(i + 1).padStart(2, '0')}</span>
+                    {link.label}
                   </a>
                 </motion.li>
               ))}
-            </ul>
-          </motion.div>
+            </motion.ul>
+            <a href="#contact" className="btn btn-primary nav-mobile-cta" onClick={() => setOpen(false)}>
+              {t('nav.cta')}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </motion.nav>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 };
 

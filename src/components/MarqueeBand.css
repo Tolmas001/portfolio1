@@ -1,0 +1,50 @@
+.band {
+  position: relative;
+  height: clamp(150px, 18vw, 230px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin: -2rem 0;
+  z-index: 2;
+}
+
+.band-strip {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  padding: 1.1rem 0;
+}
+
+.band-strip--accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 0 60px -10px rgba(183, 255, 74, 0.5);
+  z-index: 2;
+}
+
+.band-strip--dark {
+  background: var(--card);
+  border-block: 1px solid var(--border-strong);
+}
+
+.band-marquee {
+  mask-image: none;
+  -webkit-mask-image: none;
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.band-strip--accent .marquee-sep {
+  color: var(--accent-ink);
+}
+
+.band-marquee--outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 244, 245, 0.55);
+}
+
+.band-marquee--outline .marquee-sep {
+  -webkit-text-stroke: 0;
+}
