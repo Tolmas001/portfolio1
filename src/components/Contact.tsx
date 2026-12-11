@@ -1,12 +1,12 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Info, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Info, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import SectionHeader from './ui/SectionHeader';
 import Marquee from './ui/Marquee';
 import { TelegramIcon } from './ui/BrandIcons';
 import { CONTACT } from '../data/profile';
-import { fadeUp, stagger, viewportOnce } from '../lib/motion';
+import { EASE, fadeUp, stagger, viewportOnce } from '../lib/motion';
 import './Contact.css';
 
 interface Service {
@@ -16,19 +16,35 @@ interface Service {
 
 const EMPTY = { name: '', contact: '', service: '', message: '' };
 
+type Status = 'idle' | 'sending' | 'success' | 'error';
+type Field = keyof typeof EMPTY;
+
+interface ApiResponse {
+  ok: boolean;
+  error?: string;
+  field?: Field | 'body';
+}
+
 const Contact: React.FC = () => {
   const { t } = useTranslation();
   const services = t('services.items', { returnObjects: true }) as Service[];
   const [form, setForm] = useState(EMPTY);
-  const [opened, setOpened] = useState(false);
+  const [status, setStatus] = useState<Status>('idle');
+  const [errorKey, setErrorKey] = useState('error');
+  const [badField, setBadField] = useState<Field | null>(null);
+  const [honeypot, setHoneypot] = useState('');
+  const startedAt = useRef(Date.now());
 
-  const update = (field: keyof typeof EMPTY) => (
+  const update = (field: Field) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
-  ) => setForm((f) => ({ ...f, [field]: e.target.value }));
+  ) => {
+    setForm((f) => ({ ...f, [field]: e.target.value }));
+    if (badField === field) setBadField(null);
+    if (status === 'success' || status === 'error') setStatus('idle');
+  };
 
-  // Backend yo'q: forma email ilovasini tayyor xat bilan ochadi (yolg'on "yuborildi" ko'rsatilmaydi)
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // Backend ishlamay qolsa: tayyor xat bilan email ilovasi
+  const mailtoFallback = () => {
     const subject = `${t('contact.form.mail_subject')}: ${form.service || '—'}`;
     const body = [
       `${t('contact.form.name')}: ${form.name}`,
@@ -37,9 +53,48 @@ const Contact: React.FC = () => {
       '',
       form.message,
     ].join('\n');
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setOpened(true);
+    return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    setStatus('sending');
+    setBadField(null);
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...form, website: honeypot, startedAt: startedAt.current }),
+      });
+      const data = (await res.json().catch(() => ({ ok: false }))) as ApiResponse;
+
+      if (res.ok && data.ok) {
+        setStatus('success');
+        setForm(EMPTY);
+        startedAt.current = Date.now();
+        return;
+      }
+      if (data.error === 'invalid' && data.field && data.field !== 'body') {
+        setBadField(data.field);
+        setErrorKey(`invalid_${data.field}`);
+      } else if (data.error === 'rate_limited') {
+        setErrorKey('rate_limited');
+      } else {
+        setErrorKey('error');
+      }
+      setStatus('error');
+    } catch {
+      setErrorKey('error');
+      setStatus('error');
+    }
+  };
+
+  const fieldProps = (field: Field) => ({
+    'aria-invalid': badField === field || undefined,
+    'aria-describedby': badField === field ? 'contact-status' : undefined,
+  });
 
   const info = [
     { icon: <Phone size={18} />, label: t('contact.phone_label'), value: CONTACT.phoneDisplay, href: CONTACT.phoneHref },
@@ -135,6 +190,9 @@ const Contact: React.FC = () => {
                 value={form.name}
                 onChange={update('name')}
                 placeholder={t('contact.form.placeholder_name')}
+                minLength={2}
+                maxLength={80}
+                {...fieldProps('name')}
               />
             </div>
             <div className="field">
@@ -148,6 +206,8 @@ const Contact: React.FC = () => {
                 value={form.contact}
                 onChange={update('contact')}
                 placeholder={t('contact.form.placeholder_contact')}
+                maxLength={120}
+                {...fieldProps('contact')}
               />
             </div>
           </div>
@@ -155,7 +215,7 @@ const Contact: React.FC = () => {
           <div className="field">
             <label htmlFor="cf-service">{t('contact.form.service')}</label>
             <div className="select-wrap">
-              <select id="cf-service" name="service" value={form.service} onChange={update('service')}>
+              <select id="cf-service" name="service" value={form.service} onChange={update('service')} {...fieldProps('service')}>
                 <option value="">{t('contact.form.service_placeholder')}</option>
                 {services.map((s) => (
                   <option key={s.id} value={s.title}>{s.title}</option>
@@ -175,18 +235,98 @@ const Contact: React.FC = () => {
               value={form.message}
               onChange={update('message')}
               placeholder={t('contact.form.placeholder_message')}
+              minLength={5}
+              maxLength={3000}
+              {...fieldProps('message')}
             />
           </div>
 
-          <button type="submit" className="btn btn-primary contact-submit">
-            {t('contact.form.submit')}
-            <Send size={16} className="btn-arrow" aria-hidden="true" />
+          {/* Botlar uchun tuzoq: odamlarga ko'rinmaydi */}
+          <div className="hp-field" aria-hidden="true">
+            <label htmlFor="cf-website">Website</label>
+            <input
+              id="cf-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+            />
+          </div>
+
+          <button
+            type="submit"
+            className={`btn btn-primary contact-submit${status === 'idle' ? ' btn-shine' : ''}`}
+            disabled={status === 'sending'}
+            aria-busy={status === 'sending'}
+          >
+            {status === 'sending' ? (
+              <>
+                <Loader2 size={18} className="spin" aria-hidden="true" />
+                {t('contact.form.sending')}
+              </>
+            ) : (
+              <>
+                {t('contact.form.submit')}
+                <Send size={16} className="btn-arrow" aria-hidden="true" />
+              </>
+            )}
           </button>
 
-          <p className={`contact-note${opened ? ' is-opened' : ''}`} role="status">
-            <Info size={16} aria-hidden="true" />
-            {opened ? t('contact.form.opened') : t('contact.form.note')}
-          </p>
+          <div id="contact-status" role="status" aria-live="polite" className="contact-status-wrap">
+            <AnimatePresence mode="wait" initial={false}>
+              {status === 'success' && (
+                <motion.div
+                  key="success"
+                  className="contact-alert contact-alert--success"
+                  initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <CheckCircle2 size={20} aria-hidden="true" className="contact-alert-icon" />
+                  <p>{t('contact.form.success')}</p>
+                </motion.div>
+              )}
+              {status === 'error' && (
+                <motion.div
+                  key={`error-${errorKey}`}
+                  className="contact-alert contact-alert--error"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0, x: [0, -6, 6, -3, 0] }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                >
+                  <AlertCircle size={20} aria-hidden="true" className="contact-alert-icon" />
+                  <div>
+                    <p>{t(`contact.form.errors.${errorKey}`, { defaultValue: t('contact.form.errors.error') })}</p>
+                    {!badField && (
+                      <p className="contact-alert-actions">
+                        <a href={CONTACT.telegram} target="_blank" rel="noopener noreferrer">
+                          Telegram
+                        </a>
+                        <span aria-hidden="true">·</span>
+                        <a href={mailtoFallback()}>{t('contact.email_btn')}</a>
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+              {(status === 'idle' || status === 'sending') && (
+                <motion.p
+                  key="note"
+                  className="contact-note"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                >
+                  <Info size={16} aria-hidden="true" />
+                  {t('contact.form.note')}
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </div>
         </motion.form>
       </div>
     </section>

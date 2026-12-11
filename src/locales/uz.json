@@ -315,13 +315,22 @@
       "service_placeholder": "Xizmatni tanlang",
       "service_other": "Boshqa",
       "message": "Xabar",
-      "submit": "Email ilovasida ochish",
+      "submit": "Xabarni yuborish",
       "placeholder_name": "Ismingizni kiriting",
       "placeholder_contact": "+998 __ ___ __ __",
       "placeholder_message": "Loyihangiz haqida qisqacha yozing...",
-      "note": "Forma email ilovangizni tayyor xat bilan ochadi — xabarni o‘sha yerdan yuborasiz.",
-      "opened": "Email ilovangiz ochildi. Xatni tekshirib, “Yuborish” tugmasini bosing. Agar ilova ochilmagan bo‘lsa, Telegram yoki telefon orqali bog‘laning.",
-      "mail_subject": "Portfolio orqali so‘rov"
+      "note": "Xabaringiz to‘g‘ridan-to‘g‘ri menga Telegram orqali yetkaziladi.",
+      "mail_subject": "Portfolio orqali so‘rov",
+      "sending": "Yuborilmoqda…",
+      "success": "Rahmat! Xabaringiz yetib keldi — tez orada siz bilan bog‘lanaman.",
+      "errors": {
+        "error": "Xabarni hozir yuborib bo‘lmadi. Iltimos, Telegram yoki email orqali yozing:",
+        "rate_limited": "Juda ko‘p urinish bo‘ldi. Birozdan so‘ng qayta urinib ko‘ring yoki to‘g‘ridan-to‘g‘ri yozing:",
+        "invalid_name": "Ismingizni kiriting (kamida 2 ta belgi).",
+        "invalid_contact": "Telefon raqam yoki email manzilini to‘g‘ri kiriting.",
+        "invalid_service": "Xizmat turini qayta tanlang.",
+        "invalid_message": "Xabar 5 tadan 3000 tagacha belgidan iborat bo‘lishi kerak."
+      }
     }
   },
   "footer": {

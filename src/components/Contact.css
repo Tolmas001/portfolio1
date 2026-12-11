@@ -281,3 +281,80 @@
     padding-left: calc(38px + 0.85rem);
   }
 }
+
+/* ---------- Form holatlari ---------- */
+.field input[aria-invalid='true'],
+.field select[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 4px rgba(255, 107, 107, 0.12);
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+.contact-status-wrap {
+  min-height: 2.75rem;
+}
+
+.contact-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-alert-icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.contact-alert--success {
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+}
+
+.contact-alert--success .contact-alert-icon {
+  color: var(--accent);
+}
+
+.contact-alert--error {
+  color: var(--text);
+  background: rgba(255, 107, 107, 0.08);
+  border: 1px solid rgba(255, 107, 107, 0.35);
+}
+
+.contact-alert--error .contact-alert-icon {
+  color: #ff6b6b;
+}
+
+.contact-alert-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.contact-alert-actions a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

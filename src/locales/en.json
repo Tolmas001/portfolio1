@@ -315,13 +315,22 @@
       "service_placeholder": "Choose a service",
       "service_other": "Other",
       "message": "Message",
-      "submit": "Open in email app",
+      "submit": "Send message",
       "placeholder_name": "Enter your name",
       "placeholder_contact": "+998 __ ___ __ __",
       "placeholder_message": "Tell me briefly about your project...",
-      "note": "The form opens your email app with a ready message — you send it from there.",
-      "opened": "Your email app has opened. Review the message and press “Send”. If it didn’t open, reach me on Telegram or by phone.",
-      "mail_subject": "Request via portfolio"
+      "note": "Your message is delivered straight to me via Telegram.",
+      "mail_subject": "Request via portfolio",
+      "sending": "Sending…",
+      "success": "Thank you! Your message has arrived — I’ll get back to you soon.",
+      "errors": {
+        "error": "The message couldn’t be sent right now. Please reach me on Telegram or by email:",
+        "rate_limited": "Too many attempts. Please try again later or write to me directly:",
+        "invalid_name": "Please enter your name (at least 2 characters).",
+        "invalid_contact": "Please enter a valid phone number or email address.",
+        "invalid_service": "Please choose the service again.",
+        "invalid_message": "The message must be between 5 and 3000 characters."
+      }
     }
   },
   "footer": {
